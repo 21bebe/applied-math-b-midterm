@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>公式まとめ＆使い分けガイド｜応用数学B 中間試験対策</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">数B</span>
+        <span>応用数学B 中間試験対策</span>
+      </a>
+      <nav class="nav-links" aria-label="メインナビゲーション">
+        <a class="nav-link" href="index.html">トップ・試験範囲</a>
+        <a class="nav-link active" href="formulas.html">公式まとめ＆使い分け</a>
+        <a class="nav-link" href="problems.html">問題＆丁寧な解答</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-with-toc">
+      <aside class="toc-sidebar" aria-label="ページ目次">
+        <p class="toc-title">公式ページ目次</p>
+        <ul class="toc-list">
+          <li><a href="#flowchart">0. 公式の使い分けガイド</a></li>
+          <li><a href="#sec-1">1. 周期 $2\pi$ のフーリエ級数</a></li>
+          <li><a href="#sec-2">2. 一般の周期 $2L$ の級数</a></li>
+          <li><a href="#sec-3">3. 複素フーリエ級数</a></li>
+          <li><a href="#sec-4">4. フーリエ変換と6つの性質</a></li>
+          <li><a href="#sec-5">5. 余弦変換・正弦変換</a></li>
+          <li><a href="#sec-6">6. 合成積・ガウス関数公式</a></li>
+          <li><a href="#heat-pde">7. 熱伝導方程式 4ステップ</a></li>
+          <li><a href="#cheatsheet">8. 係数比較＆計算チート</a></li>
+        </ul>
+      </aside>
+
+      <div>
+        <section class="hero" style="padding: 1.8rem 1.75rem;">
+          <span class="hero-eyebrow">持込なし試験のための整理ノート</span>
+          <h1>公式まとめ＆使い分けガイド</h1>
+          <p>
+            すべての公式を「覚えやすい形」に整理し、<strong>具体的な使用例（ミニ途中計算つき）</strong>を添えました。
+            迷いやすい係数の違いや、第7回の熱伝導方程式の解法手順もここで完璧に整理できます。
+          </p>
+        </section>
+
+        <!-- 0. 使い分けガイド -->
+        <section id="flowchart" class="section-block">
+          <div class="section-header">
+            <span class="section-badge teal">GUIDE</span>
+            <h2>0. 問題を見たら最初に確認！公式の使い分けフロー</h2>
+          </div>
+
+          <div class="flow-grid">
+            <div class="flow-card">
+              <h3>① 周期関数の「フーリエ級数」を求めよ</h3>
+              <ul>
+                <li>周期が $2\pi$ なら → <strong>$L=\pi$ の公式</strong>（<a href="#sec-1">第1回</a>）</li>
+                <li>周期が $2, 4$ など一般なら → <strong>周期 $2L$ の公式</strong>（$L=\text{周期}\div 2$、<a href="#sec-2">第2回</a>）</li>
+                <li><strong>真っ先に偶関数・奇関数をチェック！</strong>
+                  偶なら $b_n=0$、奇なら $a_0=a_n=0$ で計算が半分に。</li>
+              </ul>
+            </div>
+
+            <div class="flow-card teal">
+              <h3>②「複素フーリエ級数」を求めよ</h3>
+              <ul>
+                <li>周期 $2L$ を確認して $L=\text{周期}\div 2$ を決める（<a href="#sec-3">第3回</a>）</li>
+                <li>$\alpha_n = \frac{1}{2L}\int_{-L}^{L} f(x)e^{-i\frac{n\pi}{L}x}\,dx$ を計算</li>
+                <li><strong>$n \neq 0$ と $n = 0$（$\alpha_0$）を必ず分けて計算！</strong></li>
+              </ul>
+            </div>
+
+            <div class="flow-card amber">
+              <h3>③「フーリエ変換」を求めよ</h3>
+              <ul>
+                <li><strong>偶関数</strong>（$e^{-|x|}$ や $[-a,a]$ 矩形）→ 余弦変換 $F(\omega)=C(\omega)$（<a href="#sec-5">第5回</a>）</li>
+                <li><strong>奇関数</strong>（$[-1,1]$ で $x$）→ 正弦変換 $F(\omega)=-iS(\omega)$</li>
+                <li><strong>どちらでもない</strong> → 定義式 $\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}f(x)e^{-i\omega x}dx$</li>
+                <li><strong>$e^{-ax^2}$ や $x e^{-x^2/2}$ や合成積 $*$</strong> → 性質＆ガウス公式（<a href="#sec-6">第6回</a>）</li>
+                <li>分母に $\omega$ が出たら <strong>$\omega=0$ の値を別計算！</strong></li>
+              </ul>
+            </div>
+
+            <div class="flow-card rose">
+              <h3>④「熱伝導方程式」を解け</h3>
+              <ul>
+                <li><strong>変数分離法は使わない！</strong>（<a href="#heat-pde">第7回</a>）</li>
+                <li>$x$ でフーリエ変換 → $t$ の常微分方程式を解く → 初期条件代入 → 逆フーリエ変換</li>
+                <li>初期条件が具体式（ガウス型）→ <strong>相似性で逆変換</strong></li>
+                <li>初期条件が一般の $u_0(x)$ → <strong>畳み込み定理で逆変換</strong></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 1. 第1回 -->
+        <section id="sec-1" class="section-block">
+          <div class="section-header">
+            <span class="section-badge">第1回</span>
+            <h2>周期 $2\pi$ の関数のフーリエ級数・偶関数と奇関数</h2>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-title-row">
+              <h3 class="formula-title">周期 $2\pi$ のフーリエ級数展開</h3>
+              <span class="tag must">暗記必須</span>
+            </div>
+            <p>周期 $2\pi$ の関数 $f(x)$（$f(x+2\pi)=f(x)$）を $\cos nx$ と $\sin nx$ の和で表します。</p>
+            <div class="math-box">
+              $$f(x) \sim \frac{a_0}{2} + \sum_{n=1}^{\infty} (a_n \cos nx + b_n \sin nx)$$
+              $$a_0 = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\,dx, \qquad a_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos nx\,dx, \qquad b_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin nx\,dx$$
+            </div>
+            <div class="callout note">
+              <span class="callout-title">覚えやすいコツ</span>
+              定数項だけ $\frac{a_0}{2}$ と「2で割る」のがポイント！そのおかげで $a_0$ の積分式も $a_n$ の式に $n=0$（$\cos 0 = 1$）を入れた形と完全に一致します。
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-title-row">
+              <h3 class="formula-title">偶関数・奇関数の時短ルール（フーリエ余弦級数・正弦級数）</h3>
+              <span class="tag tip">計算量半分！</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>関数の種類</th>
+                    <th>見分け方</th>
+                    <th>消える係数</th>
+                    <th>残る係数の時短公式（周期 $2\pi$）</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>偶関数</strong><br>（例：$1, x^2, |x|, \cos x$）</td>
+                    <td>$f(-x)=f(x)$<br>$y$ 軸対称</td>
+                    <td>$b_n = 0$</td>
+                    <td>$a_0 = \dfrac{2}{\pi}\displaystyle\int_0^\pi f(x)\,dx,\quad a_n = \dfrac{2}{\pi}\displaystyle\int_0^\pi f(x)\cos nx\,dx$<br>→ <strong>フーリエ余弦級数</strong> $\frac{a_0}{2}+\sum a_n\cos nx$</td>
+                  </tr>
+                  <tr>
+                    <td><strong>奇関数</strong><br>（例：$x, x^3, \sin x$）</td>
+                    <td>$f(-x)=-f(x)$<br>原点対称</td>
+                    <td>$a_0 = 0$<br>$a_n = 0$</td>
+                    <td>$b_n = \dfrac{2}{\pi}\displaystyle\int_0^\pi f(x)\sin nx\,dx$<br>→ <strong>フーリエ正弦級数</strong> $\sum b_n\sin nx$</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.4rem;">
+              ※ 積のルール：偶×偶＝偶、奇×奇＝偶、<strong>偶×奇＝奇</strong>。対称区間 $[-a,a]$ の積分では「奇関数は $0$」「偶関数は $2\int_0^a$」になります。
+            </p>
+
+            <div class="example-box">
+              <div class="example-label">使用例（第1回スライド例題：周期 $2\pi$ の矩形波）</div>
+              <p style="margin:0 0 0.4rem;">$f(x) = -1\ (-\pi&lt;x&lt;0),\ 1\ (0&lt;x&lt;\pi),\ 0\ (x=-\pi,0,\pi)$ のフーリエ級数を求める。</p>
+              <div class="math-scroll">
+                ① $f(x)$ は原点対称な<strong>奇関数</strong>なので $a_0 = a_n = 0$。<br>
+                ② $b_n = \dfrac{2}{\pi}\displaystyle\int_0^\pi 1\cdot\sin nx\,dx = \dfrac{2}{\pi}\left[-\dfrac{\cos nx}{n}\right]_0^\pi = \dfrac{2}{n\pi}(1-\cos n\pi) = \dfrac{2}{n\pi}\{1-(-1)^n\}$<br>
+                ③ $n$ が偶数のとき $0$、奇数のとき $\dfrac{4}{n\pi}$ なので：
+                $$f(x) \sim \frac{4}{\pi}\left(\sin x + \frac{1}{3}\sin 3x + \frac{1}{5}\sin 5x + \cdots\right) = \frac{4}{\pi}\sum_{n=1}^{\infty}\frac{1}{2n-1}\sin(2n-1)x$$
+              </div>
+              <p style="font-size:0.85rem; color:var(--text-muted); margin:0.4rem 0 0;">
+                ※ 不連続点の直前・直後で波形が少し飛び出す現象を<strong>ギブスの現象</strong>といいます（第1回スライドp.27）。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 第2回 -->
+        <section id="sec-2" class="section-block">
+          <div class="section-header">
+            <span class="section-badge">第2回</span>
+            <h2>一般の周期（周期 $2L$）の関数のフーリエ級数</h2>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-title-row">
+              <h3 class="formula-title">周期 $2L$ のフーリエ級数（$L = \text{周期の半分}$）</h3>
+              <span class="tag must">暗記必須</span>
+            </div>
+            <p>第1回の式の「$\pi$ を $L$ に、$nx$ を $\dfrac{n\pi}{L}x$ に置き換える」だけです！</p>
+            <div class="math-box">
+              $$f(x) \sim \frac{a_0}{2} + \sum_{n=1}^{\infty} \left( a_n \cos\frac{n\pi}{L}x + b_n \sin\frac{n\pi}{L}x \right)$$
+              $$a_0 = \frac{1}{L}\int_{-L}^{L} f(x)\,dx, \qquad a_n = \frac{1}{L}\int_{-L}^{L} f(x)\cos\frac{n\pi}{L}x\,dx, \qquad b_n = \frac{1}{L}\int_{-L}^{L} f(x)\sin\frac{n\pi}{L}x\,dx$$
+            </div>
+            <div class="callout tip">
+              <span class="callout-title">ポイント：積分範囲は「1周期分」ならどこでもOK</span>
+              定義が $0 \le x &lt; 2$ のように $[0, 2L]$ で与えられたら、無理に $[-L, L]$ に直さず $\int_0^{2L}$ でそのまま積分して大丈夫です（第2回例題2のパターン）。
+            </div>
+
+            <div class="example-box">
+              <div class="example-label">使用例（第2回スライド例題1：周期 $2$ の $f(x)=|x|\ (-1\le x &lt; 1)$）</div>
+              <div class="math-scroll">
+                周期 $2L=2$ より <strong>$L=1$</strong>（つまり $\frac{n\pi}{L}x = n\pi x$）。$f(x)=|x|$ は<strong>偶関数</strong>なので $b_n=0$。<br>
+                $a_0 = \dfrac{2}{1}\displaystyle\int_0^1 x\,dx = [x^2]_0^1 = 1$<br>
+                $a_n = 2\displaystyle\int_0^1 x\cos n\pi x\,dx = \dfrac{2}{n\pi}[x\sin n\pi x]_0^1 - \dfrac{2}{n\pi}\int_0^1 \sin n\pi x\,dx = \dfrac{2}{n^2\pi^2}[\cos n\pi x]_0^1 = \dfrac{2}{n^2\pi^2}\{(-1)^n - 1\}$<br>
+                $$f(x) \sim \frac{1}{2} + \sum_{n=1}^{\infty}\frac{2}{n^2\pi^2}\{(-1)^n - 1\}\cos n\pi x$$
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. 第3回 -->
+        <section id="sec-3" class="section-block">
+          <div class="section-header">
+            <span class="section-badge">第3回</span>
+            <h2>複素フーリエ級数</h2>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-title-row">
+              <h3 class="formula-title">周期 $2L$ の複素フーリエ級数</h3>
+              <span class="tag must">暗記必須</span>
+            </div>
+            <p>オイラーの公式 $e^{\pm i\theta}=\cos\theta\pm i\sin\theta$ を使い、$\cos$ と $\sin$ を $e^{i\frac{n\pi}{L}x}$ の1本にまとめた形です。</p>
+            <div class="math-box">
+              $$f(x) \sim \sum_{n=-\infty}^{\infty} \alpha_n e^{i\frac{n\pi}{L}x}, \qquad \alpha_n = \frac{1}{2L}\int_{-L}^{L} f(x) e^{-i\frac{n\pi}{L}x}\,dx \quad (n = 0, \pm 1, \pm 2, \dots)$$
+            </div>
+            <div class="callout warn">
+              <span class="callout-title">ここが超重要！3つの落とし穴</span>
+              1. 前の係数は $\frac{1}{L}$ ではなく <strong>$\frac{1}{2L}$</strong>！<br>
+              2. 級数展開の中は <strong>$+i$</strong>（$e^{+i\frac{n\pi}{L}x}$）、係数の積分の中は <strong>$-i$</strong>（$e^{-i\frac{n\pi}{L}x}$）と符号が逆！<br>
+              3. 積分で分母に $n$ が出るため、<strong>$n \neq 0$ と $n = 0$（$\alpha_0 = \frac{1}{2L}\int_{-L}^{L} f(x)\,dx$）を必ず別々に計算する！</strong>
+            </div>
+
+            <div class="example-box">
+              <div class="example-label">使用例（第3回スライド例題：周期 $4$ の $f(x)=x\ (-2\le x &lt; 2)$）</div>
+              <div class="math-scroll">
+                周期 $2L=4 \implies L=2$。<br>
+                ① <strong>$n \neq 0$ のとき</strong>：
+                $$\alpha_n = \frac{1}{4}\int_{-2}^{2} x e^{-i\frac{n\pi}{2}x}\,dx = \frac{1}{4}\left\{\left[\frac{2x}{-in\pi}e^{-i\frac{n\pi}{2}x}\right]_{-2}^{2} - \int_{-2}^{2}\frac{2}{-in\pi}e^{-i\frac{n\pi}{2}x}\,dx\right\}$$
+                $e^{\pm in\pi} = (-1)^n$、$-\frac{1}{i} = i$ を使うと第2項は $(-1)^n - (-1)^n = 0$ になり、
+                $$\alpha_n = -\frac{1}{in\pi}\big((-1)^n + (-1)^n\big) = -\frac{2(-1)^n}{in\pi} = i\frac{2(-1)^n}{n\pi}$$
+                ② <strong>$n = 0$ のとき</strong>：$\alpha_0 = \dfrac{1}{4}\displaystyle\int_{-2}^{2} x\,dx = 0$（奇関数）<br>
+                ③ <strong>まとめ</strong>：
+                $$f(x) \sim \sum_{\substack{n=-\infty \\ n \neq 0}}^{\infty} i\frac{2(-1)^n}{n\pi} e^{i\frac{n\pi}{2}x}$$
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. 第4回 -->
+        <section id="sec-4" class="section-block">
+          <div class="section-header">
+            <span class="section-badge">第4回</span>
+            <h2>フーリエ変換の定義と6つの基本性質</h2>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-title-row">
+              <h3 class="formula-title">フーリエ変換・逆フーリエ変換の定義</h3>
+              <span class="tag must">暗記必須</span>
+            </div>
+            <p>複素フーリエ級数で周期 $L \to \infty$ として非周期関数に広げたものです（信号 → 周波数スペクトルへの変換）。</p>
+            <div class="math-box">
+              $$\text{フーリエ変換：}\quad F(\omega) = \mathcal{F}[f(x)] = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} f(x)\, e^{-i\omega x}\,dx$$
+              $$\text{逆フーリエ変換：}\quad f(x) = \mathcal{F}^{-1}[F(\omega)] = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} F(\omega)\, e^{i\omega x}\,d\omega$$
+            </div>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin:0;">
+              ※ 変換は $e^{-i\omega x}$（マイナス）、逆変換は $e^{+i\omega x}$（プラス）。どちらも前に $\dfrac{1}{\sqrt{2\pi}}$ が付きます（本講義の定義）。
+            </p>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-title-row">
+              <h3 class="formula-title">フーリエ変換の7つの重要性質（わかりやすい意味＆使用例つき）</h3>
+              <span class="tag must">試験頻出</span>
+            </div>
+            <p>$\mathcal{F}[f(x)]=F(\omega),\ \mathcal{F}[g(x)]=G(\omega)$ とします（スライドによっては $\omega$ を $u$ と書くことがあります）。</p>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>性質名</th>
+                    <th>公式</th>
+                    <th>わかりやすい意味・使用例</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>(1) 線形性</strong></td>
+                    <td>$\mathcal{F}[c_1 f_1(x) + c_2 f_2(x)] = c_1 F_1(\omega) + c_2 F_2(\omega)$</td>
+                    <td>定数倍や足し算はそのまま外に出せる。<br>例：$\mathcal{F}[3f(x)] = 3F(\omega)$</td>
+                  </tr>
+                  <tr>
+                    <td><strong>(2) 平行移動</strong><br>（時間・空間シフト）</td>
+                    <td>$\mathcal{F}[f(x-a)] = e^{-ia\omega} F(\omega)$</td>
+                    <td>$x$ を $a$ ずらすと、変換後に $e^{-ia\omega}$ が掛かる。<br>例：$\mathcal{F}[e^{-(x-2)^2/2}] = e^{-2i\omega} e^{-\omega^2/2}$</td>
+                  </tr>
+                  <tr>
+                    <td><strong>(3) 周波数シフト</strong><br>（変調則）</td>
+                    <td>$\mathcal{F}[e^{iax} f(x)] = F(\omega - a)$</td>
+                    <td>$e^{iax}$ を掛けると、周波数が $a$ ずれる。<br>例：$\mathcal{F}[e^{3ix} e^{-x^2/2}] = e^{-(\omega-3)^2/2}$</td>
+                  </tr>
+                  <tr>
+                    <td><strong>(4) 相似性</strong><br>（スケーリング）★超頻出</td>
+                    <td>$\mathcal{F}[f(bx)] = \dfrac{1}{|b|} F\!\left(\dfrac{\omega}{b}\right)$<br>（$b \neq 0$）</td>
+                    <td>$x$ を $b$ 倍縮めると、$\omega$ は $b$ 倍に伸びて高さが $\frac{1}{|b|}$ 倍。<br>例：$f(x)=e^{-x^2/2}$ に $b=\sqrt{2a}$ を入れると $\mathcal{F}[e^{-ax^2}] = \frac{1}{\sqrt{2a}}e^{-\frac{\omega^2}{4a}}$</td>
+                  </tr>
+                  <tr>
+                    <td><strong>(5) 導関数の変換</strong><br>（微分則）★熱伝導で必須</td>
+                    <td>$\mathcal{F}[f^{(n)}(x)] = (i\omega)^n F(\omega)$</td>
+                    <td>$x$ 微分が「$\times i\omega$」の掛け算に変わる！<br>特に2階微分：<strong>$\mathcal{F}[f''(x)] = (i\omega)^2 F(\omega) = -\omega^2 F(\omega)$</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>(6) 周波数微分</strong></td>
+                    <td>$\mathcal{F}[(-ix)^n f(x)] = F^{(n)}(\omega)$</td>
+                    <td>$x$ が掛かった関数は、変換後を $\omega$ で微分して求める。<br>使いやすい形（$n=1$）：<strong>$\mathcal{F}[xf(x)] = i F'(\omega)$</strong>（演習19-1で使用！）</td>
+                  </tr>
+                  <tr>
+                    <td><strong>(7) 合成積（畳み込み）</strong><br>★第6・7回で必須</td>
+                    <td>$\mathcal{F}[f(x) * g(x)] = \sqrt{2\pi}\, F(\omega) G(\omega)$</td>
+                    <td>合成積の変換は「ただの掛け算×$\sqrt{2\pi}$」になる！<br>※ 本講義の定義では <strong>$\sqrt{2\pi}$</strong> を絶対に忘れないこと！</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. 第5回 -->
+        <section id="sec-5" class="section-block">
+          <div class="section-header">
+            <span class="section-badge">第5回</span>
+            <h2>フーリエ余弦変換・フーリエ正弦変換</h2>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-title-row">
+              <h3 class="formula-title">偶関数・奇関数のフーリエ変換を劇的にラクにする公式</h3>
+              <span class="tag tip">計算ミス激減</span>
+            </div>
+            <div class="math-box teal">
+              $$C(\omega) = \sqrt{\frac{2}{\pi}}\int_0^{\infty} f(x)\cos\omega x\,dx, \qquad S(\omega) = \sqrt{\frac{2}{\pi}}\int_0^{\infty} f(x)\sin\omega x\,dx$$
+              $$\text{・}f(x)\text{が偶関数のとき：}\quad F(\omega) = C(\omega)$$
+              $$\text{・}f(x)\text{が奇関数のとき：}\quad F(\omega) = -i\,S(\omega)$$
+            </div>
+            <div class="callout warn">
+              <span class="callout-title">超注意：$\omega = 0$ の場合分けを忘れない！</span>
+              計算結果の分母に $\omega$ が現れたら、それは <strong>$\omega \neq 0$</strong> のときの式です。必ず元の積分式に $\omega = 0$ を代入した <strong>$F(0)$</strong> も計算して書きましょう！
+            </div>
+
+            <div class="example-box">
+              <div class="example-label">使用例1（第5回スライド例題2：偶関数の矩形パルス）</div>
+              <p style="margin:0 0 0.4rem;">$f(x) = 1\ (|x|\le a),\ 0\ (|x|&gt;a)$（$a&gt;0$）のフーリエ変換を求める。</p>
+              <div class="math-scroll">
+                $f(x)$ は偶関数なので、$F(\omega) = C(\omega)$ を使えば複素指数関数なしで一瞬！<br>
+                ・$\omega \neq 0$ のとき：$F(\omega) = \sqrt{\dfrac{2}{\pi}}\displaystyle\int_0^a \cos\omega x\,dx = \sqrt{\dfrac{2}{\pi}}\left[\dfrac{\sin\omega x}{\omega}\right]_0^a = \sqrt{\dfrac{2}{\pi}}\dfrac{\sin\omega a}{\omega}$<br>
+                ・$\omega = 0$ のとき：$F(0) = \sqrt{\dfrac{2}{\pi}}\displaystyle\int_0^a \cos 0\,dx = \sqrt{\dfrac{2}{\pi}}a$
+              </div>
+            </div>
+
+            <div class="example-box">
+              <div class="example-label">使用例2（第5回スライド例題1：両側指数関数 $f(x)=e^{-|x|}$）</div>
+              <div class="math-scroll">
+                $|x|$ を $x&lt;0$（$e^x$）と $x\ge 0$（$e^{-x}$）に分けて定義通り積分すると：
+                $$F(\omega) = \frac{1}{\sqrt{2\pi}}\left\{\left[\frac{e^{(1-i\omega)x}}{1-i\omega}\right]_{-\infty}^{0} + \left[\frac{e^{-(1+i\omega)x}}{-(1+i\omega)}\right]_{0}^{\infty}\right\} = \frac{1}{\sqrt{2\pi}}\left(\frac{1}{1-i\omega} + \frac{1}{1+i\omega}\right) = \sqrt{\frac{2}{\pi}}\frac{1}{1+\omega^2}$$
+                ※ $x\to\pm\infty$ で $|e^{\pm i\omega x}|=1$ なので $e^{-|x|}\to 0$ により端点は $0$ になります。
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. 第6回 -->
+        <section id="sec-6" class="section-block">
+          <div class="section-header">
+            <span class="section-badge">第6回</span>
+            <h2>合成積（たたみこみ）とガウス関数チート公式</h2>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-title-row">
+              <h3 class="formula-title">合成積（たたみこみ）の定義・交換則・フーリエ変換</h3>
+              <span class="tag must">暗記必須</span>
+            </div>
+            <div class="math-box">
+              $$f(x) * g(x) = \int_{-\infty}^{\infty} f(x-\tau) g(\tau)\,d\tau = g(x) * f(x) \quad \text{（交換則）}$$
+              $$\mathcal{F}[f(x) * g(x)] = \sqrt{2\pi}\, F(\omega) G(\omega)$$
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-title-row">
+              <h3 class="formula-title">ガウス関数のフーリエ変換と「逆変換チート公式」</h3>
+              <span class="tag must">第6・7回の生命線</span>
+            </div>
+            <p>基本公式 $\mathcal{F}\!\left[e^{-\frac{x^2}{2}}\right] = e^{-\frac{\omega^2}{2}}$ と相似性 $\mathcal{F}[f(bx)] = \frac{1}{|b|}F(\frac{\omega}{b})$ を組み合わせると、以下の2つの使いやすい形が導けます。</p>
+            <div class="math-box amber">
+              $$\text{① 順変換（}a&gt;0\text{）：}\qquad \mathcal{F}\!\left[e^{-ax^2}\right] = \frac{1}{\sqrt{2a}}\, e^{-\frac{\omega^2}{4a}}$$
+              $$\text{② 逆変換チート（}A&gt;0\text{）：}\qquad e^{-A\omega^2} = \mathcal{F}\!\left[\frac{1}{\sqrt{2A}}\, e^{-\frac{x^2}{4A}}\right]$$
+            </div>
+            <div class="callout tip">
+              <span class="callout-title">②の導き方（答案にもそのまま書ける！）</span>
+              $e^{-A\omega^2} = e^{-\frac{1}{2}(\sqrt{2A}\,\omega)^2}$ と変形し、相似性 $\frac{1}{|b|}F(\frac{\omega}{b}) = \mathcal{F}[f(bx)]$ で $b = \frac{1}{\sqrt{2A}}$ と見れば、
+              $$e^{-A\omega^2} = \mathcal{F}\!\left[\frac{1}{\sqrt{2A}}\, e^{-\frac{1}{2}\left(\frac{x}{\sqrt{2A}}\right)^2}\right] = \mathcal{F}\!\left[\frac{1}{\sqrt{2A}}\, e^{-\frac{x^2}{4A}}\right]$$
+              が一発で導けます！熱伝導方程式（例題1・例題2・演習20）のすべてで全く同じ変形を使います。
+            </div>
+
+            <div class="example-box">
+              <div class="example-label">使用例（第6回スライド例題1・演習19-2で使う計算）</div>
+              <div class="math-scroll">
+                ・$e^{-\frac{x^2}{4a}}$ のフーリエ変換：公式①で $\alpha = \dfrac{1}{4a}$ とおくと、
+                $$\mathcal{F}\!\left[e^{-\frac{x^2}{4a}}\right] = \frac{1}{\sqrt{2\cdot\frac{1}{4a}}} e^{-\frac{\omega^2}{4\cdot\frac{1}{4a}}} = \sqrt{2a}\, e^{-a\omega^2}$$
+                ・$e^{-(a+kt)\omega^2}$ の逆フーリエ変換：公式②で $A = a+kt$ とおくと、
+                $$e^{-(a+kt)\omega^2} = \mathcal{F}\!\left[\frac{1}{\sqrt{2(a+kt)}}\, e^{-\frac{x^2}{4(a+kt)}}\right]$$
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. 第7回：偏微分方程式（熱伝導方程式） -->
+        <section id="heat-pde" class="section-block">
+          <div class="section-header">
+            <span class="section-badge rose">第7回・最重要</span>
+            <h2>偏微分方程式（熱伝導方程式）の解法4ステップ完全マニュアル</h2>
+          </div>
+
+          <div class="callout warn">
+            <span class="callout-title">試験範囲の注記「偏微分方程式の解法に関してはスライド参照」</span>
+            本講義では変数分離法を使わず、<strong>フーリエ変換</strong>で熱伝導方程式 $\dfrac{\partial u}{\partial t} = k\dfrac{\partial^2 u}{\partial x^2}\ (t&gt;0,\ -\infty&lt;x&lt;\infty,\ k&gt;0)$ を解きます。以下の4ステップをそのまま書ければ満点です！
+          </div>
+
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <h4>両辺を $x$ に関してフーリエ変換する</h4>
+                <p>$u(x,t)$ の $x$ に関するフーリエ変換を $U(\omega, t)$ とおく。</p>
+                <div class="math-scroll">
+                  ・左辺（時間微分は積分の外に出せる）：$\mathcal{F}\!\left[\dfrac{\partial u}{\partial t}\right] = \dfrac{\partial U(\omega, t)}{\partial t}$<br>
+                  ・右辺（微分則 $\mathcal{F}[f^{(n)}]=(i\omega)^n F$ より）：$\mathcal{F}\!\left[\dfrac{\partial^2 u}{\partial x^2}\right] = (i\omega)^2 U(\omega, t) = -\omega^2 U(\omega, t)$
+                </div>
+                <p>よって熱伝導方程式は次の式に変わる：</p>
+                <div class="math-box" style="margin:0.4rem 0 0;">$$\frac{\partial U(\omega, t)}{\partial t} = -k\omega^2 U(\omega, t)$$</div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <h4>$t$ に関する1階常微分方程式として解く</h4>
+                <p>$\omega$ を定数とみなすと $\frac{dU}{dt} = (-k\omega^2) U$ なので、一般解は指数関数になる（任意定数は $\omega$ の未知関数 $C(\omega)$）。</p>
+                <div class="math-box" style="margin:0.4rem 0 0;">$$U(\omega, t) = C(\omega)\, e^{-k\omega^2 t}$$</div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <h4>初期条件 $u(x,0) = u_0(x)$ をフーリエ変換して $C(\omega)$ を決定する</h4>
+                <p>$t=0$ を代入すると $U(\omega, 0) = C(\omega) = \mathcal{F}[u_0(x)]$ となる。</p>
+                <div class="math-box" style="margin:0.4rem 0 0;">$$U(\omega, t) = \mathcal{F}[u_0(x)]\, e^{-k\omega^2 t}$$</div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-num teal">4</div>
+              <div class="step-body">
+                <h4>逆フーリエ変換して $u(x,t)$ に戻す（2パターンを使い分け！）</h4>
+                <p><strong>パターンA：初期条件が具体的なガウス関数（例題1・演習問題20）</strong></p>
+                <p class="sol-note">$\mathcal{F}[u_0(x)]$ を計算して $e^{-k\omega^2 t}$ と指数を1つにまとめ、$e^{-A\omega^2} = \mathcal{F}\!\left[\frac{1}{\sqrt{2A}}e^{-\frac{x^2}{4A}}\right]$ で逆変換！</p>
+                <p><strong>パターンB：初期条件が一般の関数 $u_0(x)$ のまま（例題2）</strong></p>
+                <p class="sol-note">$e^{-k\omega^2 t} = \mathcal{F}\!\left[\frac{1}{\sqrt{2kt}}e^{-\frac{x^2}{4kt}}\right]$ と書き換えて、畳み込み定理 $\mathcal{F}[f]*\mathcal{F}[g] \leftrightarrow \frac{1}{\sqrt{2\pi}}\mathcal{F}[f*g]$ でまとめる！</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- スライド例題1・2のまとめ -->
+          <div class="formula-card">
+            <div class="formula-title-row">
+              <h3 class="formula-title">スライド例題1・例題2の結論（そのまま覚えるほど重要！）</h3>
+              <span class="tag must">スライド参照</span>
+            </div>
+            <div class="example-box" style="margin-top:0.3rem;">
+              <div class="example-label">パターンA：第7回［例題1］（初期条件が正規分布）</div>
+              <p style="margin:0 0 0.4rem;">$\dfrac{\partial u}{\partial t} = k\dfrac{\partial^2 u}{\partial x^2},\quad u(x,0) = \dfrac{1}{2\sqrt{\pi a}} e^{-\frac{x^2}{4a}}\ (a&gt;0, k&gt;0)$</p>
+              <div class="math-scroll">
+                Step 3：$\mathcal{F}\!\left[e^{-\frac{x^2}{4a}}\right] = \sqrt{2a}\,e^{-a\omega^2}$ より、
+                $$U(\omega, t) = \frac{1}{2\sqrt{\pi a}}\left(\sqrt{2a}\,e^{-a\omega^2}\right) e^{-k\omega^2 t} = \frac{1}{\sqrt{2\pi}} e^{-(a+kt)\omega^2}$$
+                Step 4：$A = a+kt$ の逆変換チート公式より、
+                $$U(\omega, t) = \frac{1}{\sqrt{2\pi}} \mathcal{F}\!\left[\frac{1}{\sqrt{2(a+kt)}} e^{-\frac{x^2}{4(a+kt)}}\right] = \mathcal{F}\!\left[\frac{1}{2\sqrt{\pi(a+kt)}} e^{-\frac{x^2}{4(a+kt)}}\right]$$
+                $$\therefore\ u(x,t) = \frac{1}{2\sqrt{\pi(a+kt)}} e^{-\frac{x^2}{4(a+kt)}}$$
+              </div>
+              <p style="font-size:0.85rem; color:var(--text-muted); margin:0.35rem 0 0;">
+                物理的意味：初期の平均 $0$・分散 $2a$ の正規分布が、時間 $t$ とともに分散 $2(a+kt)$ へ広がり、中央のピークが下がっていく（熱拡散現象）。
+              </p>
+            </div>
+
+            <div class="example-box">
+              <div class="example-label">パターンB：第7回［例題2］（一般の初期条件 $u(x,0)=u_0(x)$）</div>
+              <div class="math-scroll">
+                Step 3：$U(\omega, t) = \mathcal{F}[u_0(x)]\, e^{-k\omega^2 t}$<br>
+                Step 4：$e^{-k\omega^2 t} = \mathcal{F}\!\left[\dfrac{1}{\sqrt{2kt}} e^{-\frac{x^2}{4kt}}\right]$ と書き換え、畳み込み定理 $\mathcal{F}[f]\mathcal{F}[g] = \dfrac{1}{\sqrt{2\pi}}\mathcal{F}[f*g]$ と交換則より：
+                $$U(\omega, t) = \frac{1}{\sqrt{2\pi}} \mathcal{F}\!\left[\frac{1}{\sqrt{2kt}} e^{-\frac{x^2}{4kt}} * u_0(x)\right] = \mathcal{F}\!\left[\frac{1}{2\sqrt{\pi kt}} e^{-\frac{x^2}{4kt}} * u_0(x)\right]$$
+                $$\therefore\ u(x,t) = \frac{1}{2\sqrt{\pi kt}} e^{-\frac{x^2}{4kt}} * u_0(x) = \frac{1}{2\sqrt{\pi kt}} \int_{-\infty}^{\infty} e^{-\frac{(x-\tau)^2}{4kt}} u_0(\tau)\,d\tau$$
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. チートシート -->
+        <section id="cheatsheet" class="section-block">
+          <div class="section-header">
+            <span class="section-badge amber">CHEATSHEET</span>
+            <h2>8. 係数比較＆よく使う計算チートシート</h2>
+          </div>
+
+          <div class="formula-card">
+            <h3 class="formula-title" style="margin-bottom:0.65rem;">混同しやすい「前の係数」一覧比較</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>変換・級数の種類</th>
+                    <th>積分前の係数</th>
+                    <th>指数・三角の符号</th>
+                    <th>注意点</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>実フーリエ級数（周期 $2\pi$）</td>
+                    <td>$\dfrac{1}{\pi}$（偶・奇なら $\dfrac{2}{\pi}$）</td>
+                    <td>$\cos nx, \sin nx$</td>
+                    <td>展開式の先頭は $\dfrac{a_0}{2}$</td>
+                  </tr>
+                  <tr>
+                    <td>実フーリエ級数（周期 $2L$）</td>
+                    <td>$\dfrac{1}{L}$（偶・奇なら $\dfrac{2}{L}$）</td>
+                    <td>$\cos\frac{n\pi}{L}x, \sin\frac{n\pi}{L}x$</td>
+                    <td>$L$ は「周期の半分」</td>
+                  </tr>
+                  <tr>
+                    <td>複素フーリエ級数（周期 $2L$）</td>
+                    <td>$\dfrac{1}{2L}$</td>
+                    <td>係数 $e^{-i\frac{n\pi}{L}x}$ / 展開 $e^{+i\frac{n\pi}{L}x}$</td>
+                    <td>$n=0$（$\alpha_0$）を必ず別計算</td>
+                  </tr>
+                  <tr>
+                    <td>フーリエ変換 / 逆変換</td>
+                    <td>$\dfrac{1}{\sqrt{2\pi}}$</td>
+                    <td>変換 $e^{-i\omega x}$ / 逆変換 $e^{+i\omega x}$</td>
+                    <td>$\omega=0$ を必ず別計算</td>
+                  </tr>
+                  <tr>
+                    <td>フーリエ余弦・正弦変換</td>
+                    <td>$\sqrt{\dfrac{2}{\pi}}$（区間 $0\to\infty$）</td>
+                    <td>偶：$C(\omega)$ / 奇：$-iS(\omega)$</td>
+                    <td>奇関数は <strong>$-i$</strong> を忘れない</td>
+                  </tr>
+                  <tr>
+                    <td>合成積のフーリエ変換</td>
+                    <td>$\sqrt{2\pi}\, F(\omega) G(\omega)$</td>
+                    <td>—</td>
+                    <td>逆変換時は $\dfrac{1}{\sqrt{2\pi}}$ が出る</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <h3 class="formula-title" style="margin-bottom:0.65rem;">計算途中で毎回使うミニ公式</h3>
+            <div class="grid-2">
+              <div class="example-box" style="margin-top:0;">
+                <div class="example-label">三角関数・複素数の値</div>
+                <div class="math-scroll">
+                  ・$\sin n\pi = 0$、$\sin 2n\pi = 0$<br>
+                  ・$\cos n\pi = (-1)^n$、$\cos 2n\pi = 1$<br>
+                  ・$e^{in\pi} = e^{-in\pi} = (-1)^n$<br>
+                  ・$1 - (-1)^n = \begin{cases} 0 & (n\text{が偶数}) \\ 2 & (n\text{が奇数}) \end{cases}$
+                </div>
+              </div>
+              <div class="example-box" style="margin-top:0;">
+                <div class="example-label">虚数単位 $i$ の処理</div>
+                <div class="math-scroll">
+                  ・$i^2 = -1$、$(-i)^2 = -1$<br>
+                  ・$\dfrac{1}{i} = -i$、<strong>$\dfrac{1}{-i} = i$</strong>（複素フーリエで毎回使う！）<br>
+                  ・$e^{i\theta} - e^{-i\theta} = 2i\sin\theta$<br>
+                  ・$e^{i\theta} + e^{-i\theta} = 2\cos\theta$
+                </div>
+              </div>
+            </div>
+
+            <div class="callout note" style="margin-top:0.9rem;">
+              <span class="callout-title">配布スライド・プリント内の小さな誤植メモ（混乱防止用）</span>
+              ・第3回スライドp.6最下段の式で積分中の $e^{-i\frac{n\pi}{L}x}$ のマイナスが抜けていますが、正しくは <strong>マイナス付き</strong>（p.3の通り）です。<br>
+              ・第6・7回の性質一覧で $\omega$ と $u$ が混在していますが、どちらも同じ「周波数変数」です。答案では問題文の文字に統一すればOKです。
+            </div>
+          </div>
+        </section>
+
+        <div style="text-align:center; margin-top: 2rem;">
+          <a class="btn btn-primary" href="problems.html" style="padding: 0.85rem 1.8rem; font-size: 1rem;">
+            次は「演習問題14〜20＆丁寧な解答」で実践する →
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    4E 応用数学B 後期中間試験対策ノート（第1回〜第7回・演習問題14〜20対応）
+  </footer>
+</body>
+</html>

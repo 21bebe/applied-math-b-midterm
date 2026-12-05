@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>応用数学B 中間試験対策サイト（第1回〜第7回）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">数B</span>
+        <span>応用数学B 中間試験対策</span>
+      </a>
+      <nav class="nav-links" aria-label="メインナビゲーション">
+        <a class="nav-link active" href="index.html">トップ・試験範囲</a>
+        <a class="nav-link" href="formulas.html">公式まとめ＆使い分け</a>
+        <a class="nav-link" href="problems.html">問題＆丁寧な解答</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-eyebrow">4E 応用数学B・後期中間試験（持込なし）</span>
+      <h1>フーリエ級数・フーリエ変換・熱伝導方程式<br>完全攻略ノート</h1>
+      <p>
+        第1回〜第7回の授業スライドと演習問題14〜20をすべて整理しました。
+        「どの公式をいつ使うか」「途中式をどう変形するか」まで、持込なし試験で自力で解けるレベルに丁寧にまとめています。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-white" href="formulas.html">公式まとめ＆使い分けを見る →</a>
+        <a class="btn btn-outline-white" href="problems.html">演習問題14〜20＆丁寧な解答 →</a>
+      </div>
+    </section>
+
+    <section class="exam-meta-grid" aria-label="試験基本情報">
+      <div class="meta-tile">
+        <div class="meta-label">試験日程</div>
+        <div class="meta-value">12月9日(水) 2限</div>
+        <div class="meta-sub" id="exam-countdown">試験に向けて対策中</div>
+      </div>
+      <div class="meta-tile">
+        <div class="meta-label">試験時間・配点</div>
+        <div class="meta-value">50分 / 100点満点</div>
+        <div class="meta-sub">100点満点に規格化し 2〜10 で評価</div>
+      </div>
+      <div class="meta-tile">
+        <div class="meta-label">持込許可</div>
+        <div class="meta-value warn">なし（完全暗記）</div>
+        <div class="meta-sub">係数・定義・基本公式を確実に暗記</div>
+      </div>
+      <div class="meta-tile">
+        <div class="meta-label">試験範囲</div>
+        <div class="meta-value">第1回〜第7回</div>
+        <div class="meta-sub">教科書 pp.192-200, 236-242 / 演習14〜20</div>
+      </div>
+    </section>
+
+    <div class="callout warn" style="margin-bottom: 2rem;">
+      <span class="callout-title">最重要ポイント（スライド告知より）</span>
+      <strong>「偏微分方程式（熱伝導方程式）の解法に関してはスライド参照」</strong>と明記されています。
+      教科書（変数分離法）ではなく、<strong>第7回スライドの「フーリエ変換を使う4ステップ解法」</strong>が出題されます！
+      <a href="formulas.html#heat-pde" style="color: inherit; font-weight: 800; text-decoration: underline;">熱伝導方程式の解法マニュアルへ →</a>
+    </div>
+
+    <section class="section-block">
+      <div class="section-header">
+        <span class="section-badge">PAGES</span>
+        <h2>このサイトの2大コンテンツ</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="section-badge teal" style="margin-bottom: 0.6rem;">PAGE 1</span>
+          <h3 style="margin-bottom: 0.5rem;">公式まとめ＆使い分けガイド</h3>
+          <p style="color: var(--text-muted); font-size: 0.93rem; margin-top: 0;">
+            丸暗記しにくい公式を「わかりやすい形」に整理し、<strong>具体的な使用例（ミニ計算）</strong>を全公式に付けました。
+            さらに「いつどの公式を使うか」のフローチャートと、熱伝導方程式の4ステップ手順も完備しています。
+          </p>
+          <a class="btn btn-primary" href="formulas.html" style="margin-top: 0.5rem;">公式ページを開く</a>
+        </div>
+        <div class="card">
+          <span class="section-badge" style="margin-bottom: 0.6rem;">PAGE 2</span>
+          <h3 style="margin-bottom: 0.5rem;">演習問題14〜20＆丁寧な解答</h3>
+          <p style="color: var(--text-muted); font-size: 0.93rem; margin-top: 0;">
+            演習問題14〜20の全14問＋スライドの重要例題を収録。
+            最初は解答が隠れているので<strong>自力で解いてからワンタップで答え合わせ</strong>ができます。途中計算の「なぜその変形をするか」まで超丁寧に解説しています。
+          </p>
+          <a class="btn btn-primary" href="problems.html" style="margin-top: 0.5rem;">問題・解答ページを開く</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-header">
+        <span class="section-badge">SYLLABUS</span>
+        <h2>全7回の試験範囲マップ</h2>
+      </div>
+      <div class="roadmap-list">
+        <div class="roadmap-row">
+          <div class="roadmap-num">第1回</div>
+          <div>
+            <div class="roadmap-title">周期 $2\pi$ の関数のフーリエ級数</div>
+            <div class="roadmap-sub">教科書 pp.192-196 ｜ 偶関数・奇関数の判別、余弦級数・正弦級数、ギブスの現象</div>
+          </div>
+          <div class="roadmap-links">
+            <a class="mini-link" href="formulas.html#sec-1">公式</a>
+            <a class="mini-link" href="problems.html#ex14-1">演習14</a>
+          </div>
+        </div>
+
+        <div class="roadmap-row">
+          <div class="roadmap-num">第2回</div>
+          <div>
+            <div class="roadmap-title">一般の周期（周期 $2L$）の関数のフーリエ級数</div>
+            <div class="roadmap-sub">教科書 pp.197-200 ｜ 周期 $2L$ への拡張、区間 $[0, 2L]$ の積分、部分積分2回</div>
+          </div>
+          <div class="roadmap-links">
+            <a class="mini-link" href="formulas.html#sec-2">公式</a>
+            <a class="mini-link" href="problems.html#ex15-1">演習15</a>
+          </div>
+        </div>
+
+        <div class="roadmap-row">
+          <div class="roadmap-num">第3回</div>
+          <div>
+            <div class="roadmap-title">複素フーリエ級数</div>
+            <div class="roadmap-sub">教科書 p.197（周期 $2L$ 版はスライド） ｜ $\alpha_n$ の計算、$n=0$ の別計算、$e^{\pm in\pi}=(-1)^n$</div>
+          </div>
+          <div class="roadmap-links">
+            <a class="mini-link" href="formulas.html#sec-3">公式</a>
+            <a class="mini-link" href="problems.html#ex16-1">演習16</a>
+          </div>
+        </div>
+
+        <div class="roadmap-row">
+          <div class="roadmap-num">第4回</div>
+          <div>
+            <div class="roadmap-title">フーリエ変換の定義と基本性質</div>
+            <div class="roadmap-sub">教科書 pp.236-239 ｜ 非周期関数への拡張、6つの性質（シフト・相似・微分）の証明</div>
+          </div>
+          <div class="roadmap-links">
+            <a class="mini-link" href="formulas.html#sec-4">公式</a>
+            <a class="mini-link" href="problems.html#ex17-1">演習17</a>
+          </div>
+        </div>
+
+        <div class="roadmap-row">
+          <div class="roadmap-num">第5回</div>
+          <div>
+            <div class="roadmap-title">フーリエ変換の計算・余弦変換・正弦変換</div>
+            <div class="roadmap-sub">教科書 pp.239-241 ｜ $C(\omega), S(\omega)$ の使い分け、$\omega=0$ の場合分け</div>
+          </div>
+          <div class="roadmap-links">
+            <a class="mini-link" href="formulas.html#sec-5">公式</a>
+            <a class="mini-link" href="problems.html#ex18-1">演習18</a>
+          </div>
+        </div>
+
+        <div class="roadmap-row">
+          <div class="roadmap-num">第6回</div>
+          <div>
+            <div class="roadmap-title">合成積（たたみこみ）とフーリエ変換の性質の応用</div>
+            <div class="roadmap-sub">教科書 pp.241-242 ｜ $\mathcal{F}[f*g]=\sqrt{2\pi}FG$、ガウス関数 $\mathcal{F}[e^{-x^2/2}]=e^{-\omega^2/2}$ の応用</div>
+          </div>
+          <div class="roadmap-links">
+            <a class="mini-link" href="formulas.html#sec-6">公式</a>
+            <a class="mini-link" href="problems.html#ex19-1">演習19</a>
+          </div>
+        </div>
+
+        <div class="roadmap-row" style="border-color: #fda4af; background: #fffafa;">
+          <div class="roadmap-num" style="background: var(--accent-rose-soft); color: var(--accent-rose);">第7回</div>
+          <div>
+            <div class="roadmap-title">偏微分方程式への応用（熱伝導方程式の初期値問題）★最重要</div>
+            <div class="roadmap-sub">スライド参照 ｜ フーリエ変換→常微分方程式→初期条件→相似性or畳み込みで逆変換</div>
+          </div>
+          <div class="roadmap-links">
+            <a class="mini-link" href="formulas.html#heat-pde">解法手順</a>
+            <a class="mini-link" href="problems.html#ex20-1">演習20</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-header">
+        <span class="section-badge amber">STUDY PLAN</span>
+        <h2>50分テストで満点を狙うためのチェックリスト</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3 style="font-size: 1rem; margin-bottom: 0.4rem;">1. 係数の付け忘れをゼロに</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">
+            実フーリエ級数は $\frac{a_0}{2}$ と $\frac{1}{L}$、複素は $\frac{1}{2L}$、フーリエ変換は $\frac{1}{\sqrt{2\pi}}$、余弦・正弦変換は $\sqrt{\frac{2}{\pi}}$、合成積は $\sqrt{2\pi}$。ここが一番の失点ポイントです！
+          </p>
+        </div>
+        <div class="card">
+          <h3 style="font-size: 1rem; margin-bottom: 0.4rem;">2. 例外値（$n=0$, $\omega=0$）を必ず別計算</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">
+            分母に $n$ や $\omega$ が出てきたら、$n=0$（複素フーリエ級数の $\alpha_0$）や $\omega=0$（フーリエ変換の $F(0)$）を必ず別枠で計算して書き添えます。
+          </p>
+        </div>
+        <div class="card">
+          <h3 style="font-size: 1rem; margin-bottom: 0.4rem;">3. 熱伝導方程式の4ステップを型で覚える</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">
+            例題1・例題2・演習20はすべて同じ流れ。特に $e^{-A\omega^2}$ を逆変換する「相似性ワザ」をスラスラ書けるようにしておけば確実に得点源になります。
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    4E 応用数学B 後期中間試験対策ノート（第1回〜第7回・演習問題14〜20対応）
+  </footer>
+</body>
+</html>

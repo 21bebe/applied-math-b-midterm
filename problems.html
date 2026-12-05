@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>演習問題14〜20＆丁寧な解答｜応用数学B 中間試験対策</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">数B</span>
+        <span>応用数学B 中間試験対策</span>
+      </a>
+      <nav class="nav-links" aria-label="メインナビゲーション">
+        <a class="nav-link" href="index.html">トップ・試験範囲</a>
+        <a class="nav-link" href="formulas.html">公式まとめ＆使い分け</a>
+        <a class="nav-link active" href="problems.html">問題＆丁寧な解答</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="padding: 1.8rem 1.75rem;">
+      <span class="hero-eyebrow">演習問題14〜20 全問＋スライド重要例題</span>
+      <h1>問題＆ステップ別・丁寧な解答</h1>
+      <p>
+        最初は解答が隠れているので、まず紙に手を動かして解いてから<strong>ワンタップで答え合わせ</strong>ができます。
+        「なぜその公式を使うのか」「部分積分や符号処理の途中式」まで、つまずきやすい箇所をすべて言語化しました。
+      </p>
+    </section>
+
+    <div class="toolbar">
+      <div class="filter-pills" role="group" aria-label="問題フィルター">
+        <button class="pill active" data-filter="all">すべて (16問)</button>
+        <button class="pill" data-filter="ex14">演習14 (第1回)</button>
+        <button class="pill" data-filter="ex15">演習15 (第2回)</button>
+        <button class="pill" data-filter="ex16">演習16 (第3回)</button>
+        <button class="pill" data-filter="ex17">演習17 (第4回)</button>
+        <button class="pill" data-filter="ex18">演習18 (第5回)</button>
+        <button class="pill" data-filter="ex19">演習19 (第6回)</button>
+        <button class="pill" data-filter="ex20">演習20 (第7回)</button>
+        <button class="pill" data-filter="slide">スライド重要例題</button>
+      </div>
+      <div class="toolbar-actions">
+        <button class="btn btn-soft" id="open-all-solutions" type="button" style="padding:0.45rem 0.85rem; font-size:0.84rem;">すべて開く</button>
+        <button class="btn btn-soft" id="close-all-solutions" type="button" style="padding:0.45rem 0.85rem; font-size:0.84rem;">すべて閉じる</button>
+      </div>
+    </div>
+
+    <!-- ==================== 演習14-1 ==================== -->
+    <article id="ex14-1" class="problem-card" data-group="ex14">
+      <div class="problem-head">
+        <div class="problem-meta">
+          <span class="section-badge">演習問題14 - 問1</span>
+          <span class="tag">第1回・周期 $2\pi$</span>
+          <span class="tag tip">偶関数・三角波</span>
+        </div>
+        <div class="problem-layout">
+          <div class="problem-statement">
+            周期 $2\pi$ の次の関数 $f(x)\ (-\pi \leqq x &lt; \pi)$ のフーリエ級数を求めよ。（教科書 p.196 例題2）
+            $$f(x) = \begin{cases} \pi + x &amp; (-\pi \leqq x \leqq 0) \\ \pi - x &amp; (0 \leqq x &lt; \pi) \end{cases}$$
+          </div>
+          <div class="graph-box">
+            <svg viewBox="0 0 220 130" aria-label="三角波グラフ">
+              <line x1="15" y1="100" x2="205" y2="100" stroke="#94a3b8" stroke-width="1.2"/>
+              <line x1="110" y1="12" x2="110" y2="118" stroke="#94a3b8" stroke-width="1.2"/>
+              <polyline points="40,100 110,28 180,100" fill="none" stroke="#1e40af" stroke-width="2.6"/>
+              <circle cx="40" cy="100" r="3.5" fill="#1e40af"/>
+              <circle cx="180" cy="100" r="3.5" fill="#ffffff" stroke="#1e40af" stroke-width="2"/>
+              <text x="32" y="116" font-size="11" fill="#475569">-π</text>
+              <text x="176" y="116" font-size="11" fill="#475569">π</text>
+              <text x="115" y="28" font-size="11" fill="#475569">π</text>
+              <text x="114" y="113" font-size="10" fill="#475569">0</text>
+            </svg>
+            <div class="graph-caption">$y$ 軸対称 → 偶関数</div>
+          </div>
+        </div>
+        <div class="problem-controls">
+          <button class="toggle-btn" type="button" data-toggle-solution="sol-ex14-1" aria-expanded="false">
+            <span class="btn-label">解答・丁寧な解説を見る</span><span class="chevron">▼</span>
+          </button>
+          <button class="hint-btn" type="button" data-toggle-hint="hint-ex14-1">ヒントを見る</button>
+        </div>
+        <div id="hint-ex14-1" class="hint-box">
+          グラフを描くと $y$ 軸対称な<strong>偶関数</strong>なので $b_n = 0$ です。$a_0, a_n$ は $[0, \pi]$ だけ積分して2倍しましょう（$0 \le x &lt; \pi$ では $f(x)=\pi-x$）。
+        </div>
+      </div>
+      <div id="sol-ex14-1" class="solution-panel">
+        <div class="sol-step">
+          <div class="sol-step-title">Step 1：偶関数・奇関数の判別</div>
+          <p class="sol-note">グラフは $(-\pi,0) \to (0,\pi) \to (\pi,0)$ の二等辺三角形で $y$ 軸対称（$f(-x)=f(x)$）。よって <strong>偶関数</strong> なので $b_n = 0$ となり、フーリエ余弦級数になります。</p>
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 2：$a_0$ の計算</div>
+          <p class="sol-note">偶関数の積分公式 $a_0 = \frac{2}{\pi}\int_0^\pi f(x)\,dx$ を使います（区間 $[0,\pi]$ では $f(x)=\pi-x$）。</p>
+          $$a_0 = \frac{2}{\pi}\int_0^{\pi} (\pi - x)\,dx = \frac{2}{\pi}\left[\pi x - \frac{1}{2}x^2\right]_0^{\pi} = \frac{2}{\pi}\left(\pi^2 - \frac{1}{2}\pi^2\right) = \frac{2}{\pi}\cdot\frac{\pi^2}{2} = \pi$$
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 3：$a_n$ の計算（部分積分）</div>
+          <p class="sol-note">$\cos nx = \left(\frac{1}{n}\sin nx\right)'$ とみて部分積分します。$(\pi-x)' = -1$ なので符号がプラスに変わります。</p>
+          $$\begin{aligned}
+          a_n &= \frac{2}{\pi}\int_0^{\pi} (\pi - x)\cos nx\,dx = \frac{2}{\pi}\int_0^{\pi} (\pi - x)\left(\frac{1}{n}\sin nx\right)' dx \\
+          &= \frac{2}{\pi}\left[\frac{\pi - x}{n}\sin nx\right]_0^{\pi} - \frac{2}{\pi}\int_0^{\pi} (-1)\cdot\frac{1}{n}\sin nx\,dx \\
+          &= 0 + \frac{2}{n\pi}\left[-\frac{1}{n}\cos nx\right]_0^{\pi} \qquad (\because \sin n\pi = \sin 0 = 0) \\
+          &= \frac{2}{n^2\pi}(1 - \cos n\pi) = \frac{2}{n^2\pi}\{1 - (-1)^n\}
+          \end{aligned}$$
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 4：フーリエ級数にまとめる</div>
+          <p class="sol-note">先頭の定数項は $\dfrac{a_0}{2} = \dfrac{\pi}{2}$ です（2で割り忘れ注意！）。また $1-(-1)^n$ は偶数で $0$、奇数（$2n-1$）で $2$ になります。</p>
+        </div>
+        <div class="final-answer">
+          <span class="final-answer-label">最終解答</span>
+          $$f(x) \sim \frac{\pi}{2} + \sum_{n=1}^{\infty}\frac{2}{n^2\pi}\{1 - (-1)^n\}\cos nx = \frac{\pi}{2} + \frac{4}{\pi}\sum_{n=1}^{\infty}\frac{1}{(2n-1)^2}\cos(2n-1)x$$
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== 演習14-2 ==================== -->
+    <article id="ex14-2" class="problem-card" data-group="ex14">
+      <div class="problem-head">
+        <div class="problem-meta">
+          <span class="section-badge">演習問題14 - 問2</span>
+          <span class="tag">第1回・周期 $2\pi$</span>
+          <span class="tag tip">奇関数・のこぎり波</span>
+        </div>
+        <div class="problem-layout">
+          <div class="problem-statement">
+            周期 $2\pi$ の次の関数 $f(x)\ (-\pi \leqq x &lt; \pi)$ のフーリエ級数を求めよ。
+            $$f(x) = x \qquad (-\pi \leqq x &lt; \pi)$$
+          </div>
+          <div class="graph-box">
+            <svg viewBox="0 0 220 130" aria-label="のこぎり波グラフ">
+              <line x1="15" y1="65" x2="205" y2="65" stroke="#94a3b8" stroke-width="1.2"/>
+              <line x1="110" y1="10" x2="110" y2="120" stroke="#94a3b8" stroke-width="1.2"/>
+              <line x1="45" y1="108" x2="175" y2="22" stroke="#1e40af" stroke-width="2.6"/>
+              <circle cx="45" cy="108" r="3.5" fill="#1e40af"/>
+              <circle cx="175" cy="22" r="3.5" fill="#ffffff" stroke="#1e40af" stroke-width="2"/>
+              <text x="36" y="79" font-size="11" fill="#475569">-π</text>
+              <text x="172" y="79" font-size="11" fill="#475569">π</text>
+              <text x="115" y="25" font-size="11" fill="#475569">π</text>
+            </svg>
+            <div class="graph-caption">原点対称 → 奇関数</div>
+          </div>
+        </div>
+        <div class="problem-controls">
+          <button class="toggle-btn" type="button" data-toggle-solution="sol-ex14-2" aria-expanded="false">
+            <span class="btn-label">解答・丁寧な解説を見る</span><span class="chevron">▼</span>
+          </button>
+          <button class="hint-btn" type="button" data-toggle-hint="hint-ex14-2">ヒントを見る</button>
+        </div>
+        <div id="hint-ex14-2" class="hint-box">
+          $f(-x) = -x = -f(x)$ の<strong>奇関数</strong>なので $a_0 = a_n = 0$。$b_n = \frac{2}{\pi}\int_0^\pi x\sin nx\,dx$ だけ部分積分で計算します。
+        </div>
+      </div>
+      <div id="sol-ex14-2" class="solution-panel">
+        <div class="sol-step">
+          <div class="sol-step-title">Step 1：偶関数・奇関数の判別</div>
+          <p class="sol-note">$f(x)=x$ は原点対称な<strong>奇関数</strong>なので、$a_0 = 0,\ a_n = 0$。$b_n$ だけを求めればOKです。</p>
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 2：$b_n$ の計算（部分積分）</div>
+          <p class="sol-note">$\sin nx = \left(-\frac{1}{n}\cos nx\right)'$ とみて部分積分します。マイナス符号に注意！</p>
+          $$\begin{aligned}
+          b_n &= \frac{2}{\pi}\int_0^{\pi} x\sin nx\,dx = \frac{2}{\pi}\int_0^{\pi} x\left(-\frac{1}{n}\cos nx\right)' dx \\
+          &= \frac{2}{\pi}\left[-\frac{x}{n}\cos nx\right]_0^{\pi} - \frac{2}{\pi}\int_0^{\pi} \left(-\frac{1}{n}\cos nx\right) dx \\
+          &= \frac{2}{\pi}\left(-\frac{\pi}{n}\cos n\pi - 0\right) + \frac{2}{n\pi}\left[\frac{1}{n}\sin nx\right]_0^{\pi} \\
+          &= -\frac{2}{n}\cos n\pi + 0 \qquad (\because \sin n\pi = \sin 0 = 0) \\
+          &= -\frac{2}{n}(-1)^n = \frac{2}{n}(-1)^{n+1}
+          \end{aligned}$$
+          <p class="sol-note">※ 配布解答では2行目の積分前が「$-\frac{2}{n\pi}\int_0^\pi \cos nx\,dx$」となっていますが、この項はどのみち $0$ になるため最終結果に影響しません。正しくは $-\left(-\frac{1}{n}\right) = +\frac{1}{n}$ です。</p>
+        </div>
+        <div class="final-answer">
+          <span class="final-answer-label">最終解答</span>
+          $$f(x) \sim \sum_{n=1}^{\infty}\frac{2}{n}(-1)^{n+1}\sin nx = 2\left(\sin x - \frac{1}{2}\sin 2x + \frac{1}{3}\sin 3x - \frac{1}{4}\sin 4x + \cdots\right)$$
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== 演習15-1 ==================== -->
+    <article id="ex15-1" class="problem-card" data-group="ex15">
+      <div class="problem-head">
+        <div class="problem-meta">
+          <span class="section-badge">演習問題15 - 問1</span>
+          <span class="tag">第2回・周期 $2L$</span>
+          <span class="tag tip">$L=1$・偶関数</span>
+        </div>
+        <div class="problem-layout">
+          <div class="problem-statement">
+            周期 $2$ の次の関数 $f(x)\ (-1 \leqq x &lt; 1)$ のフーリエ級数を求めよ。
+            $$f(x) = 1 - |x| \qquad (-1 \leqq x &lt; 1)$$
+          </div>
+          <div class="graph-box">
+            <svg viewBox="0 0 220 130" aria-label="1-|x|の三角波グラフ">
+              <line x1="15" y1="100" x2="205" y2="100" stroke="#94a3b8" stroke-width="1.2"/>
+              <line x1="110" y1="12" x2="110" y2="118" stroke="#94a3b8" stroke-width="1.2"/>
+              <polyline points="45,100 110,30 175,100" fill="none" stroke="#1e40af" stroke-width="2.6"/>
+              <circle cx="45" cy="100" r="3.5" fill="#1e40af"/>
+              <circle cx="175" cy="100" r="3.5" fill="#ffffff" stroke="#1e40af" stroke-width="2"/>
+              <text x="38" y="116" font-size="11" fill="#475569">-1</text>
+              <text x="172" y="116" font-size="11" fill="#475569">1</text>
+              <text x="115" y="32" font-size="11" fill="#475569">1</text>
+            </svg>
+            <div class="graph-caption">周期 $2L=2 \Rightarrow L=1$・偶関数</div>
+          </div>
+        </div>
+        <div class="problem-controls">
+          <button class="toggle-btn" type="button" data-toggle-solution="sol-ex15-1" aria-expanded="false">
+            <span class="btn-label">解答・丁寧な解説を見る</span><span class="chevron">▼</span>
+          </button>
+          <button class="hint-btn" type="button" data-toggle-hint="hint-ex15-1">ヒントを見る</button>
+        </div>
+        <div id="hint-ex15-1" class="hint-box">
+          周期 $2L = 2$ より $L = 1$（三角関数は $\cos n\pi x$）。偶関数なので $b_n=0$、$0\le x\le 1$ では $f(x)=1-x$ として2倍して積分します。
+        </div>
+      </div>
+      <div id="sol-ex15-1" class="solution-panel">
+        <div class="sol-step">
+          <div class="sol-step-title">Step 1：$L$ の決定と偶奇判別</div>
+          <p class="sol-note">周期 $2L = 2 \implies L = 1$ なので $\dfrac{n\pi}{L}x = n\pi x$。$f(-x)=1-|-x|=1-|x|=f(x)$ より<strong>偶関数</strong>なので $b_n = 0$。</p>
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 2：$a_0$ の計算</div>
+          $$a_0 = \frac{1}{1}\int_{-1}^{1} (1 - |x|)\,dx = 2\int_0^1 (1 - x)\,dx = 2\left[x - \frac{1}{2}x^2\right]_0^1 = 2\left(1 - \frac{1}{2}\right) = 1$$
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 3：$a_n$ の計算（部分積分）</div>
+          <p class="sol-note">$\cos n\pi x = \left(\frac{1}{n\pi}\sin n\pi x\right)'$ として部分積分します。係数が $n$ ではなく <strong>$n\pi$</strong> で割る点に注意！</p>
+          $$\begin{aligned}
+          a_n &= 2\int_0^1 (1 - x)\cos n\pi x\,dx = 2\int_0^1 (1 - x)\left(\frac{1}{n\pi}\sin n\pi x\right)' dx \\
+          &= 2\left[\frac{1 - x}{n\pi}\sin n\pi x\right]_0^1 + \frac{2}{n\pi}\int_0^1 \sin n\pi x\,dx \\
+          &= 0 + \frac{2}{n\pi}\left[-\frac{1}{n\pi}\cos n\pi x\right]_0^1 \\
+          &= \frac{2}{n^2\pi^2}(1 - \cos n\pi) = \frac{2}{n^2\pi^2}\{1 - (-1)^n\}
+          \end{aligned}$$
+        </div>
+        <div class="final-answer">
+          <span class="final-answer-label">最終解答</span>
+          $$f(x) \sim \frac{1}{2} + \sum_{n=1}^{\infty}\frac{2}{n^2\pi^2}\{1 - (-1)^n\}\cos n\pi x = \frac{1}{2} + \frac{4}{\pi^2}\sum_{n=1}^{\infty}\frac{1}{(2n-1)^2}\cos(2n-1)\pi x$$
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== 演習15-2 ==================== -->
+    <article id="ex15-2" class="problem-card" data-group="ex15">
+      <div class="problem-head">
+        <div class="problem-meta">
+          <span class="section-badge">演習問題15 - 問2</span>
+          <span class="tag">第2回・周期 $2L$</span>
+          <span class="tag must">偶でも奇でもない</span>
+        </div>
+        <div class="problem-layout">
+          <div class="problem-statement">
+            周期 $2$ の次の関数 $f(x)\ (-1 \leqq x &lt; 1)$ のフーリエ級数を求めよ。
+            $$f(x) = \begin{cases} 0 &amp; (-1 \leqq x &lt; 0) \\ 1 - x &amp; (0 \leqq x &lt; 1) \end{cases}$$
+          </div>
+          <div class="graph-box">
+            <svg viewBox="0 0 220 130" aria-label="片側直線グラフ">
+              <line x1="15" y1="100" x2="205" y2="100" stroke="#94a3b8" stroke-width="1.2"/>
+              <line x1="110" y1="12" x2="110" y2="118" stroke="#94a3b8" stroke-width="1.2"/>
+              <line x1="45" y1="100" x2="110" y2="100" stroke="#1e40af" stroke-width="2.6"/>
+              <line x1="110" y1="30" x2="175" y2="100" stroke="#1e40af" stroke-width="2.6"/>
+              <line x1="110" y1="30" x2="110" y2="100" stroke="#94a3b8" stroke-dasharray="3,3" stroke-width="1.2"/>
+              <circle cx="45" cy="100" r="3.5" fill="#1e40af"/>
+              <circle cx="110" cy="100" r="3.5" fill="#ffffff" stroke="#1e40af" stroke-width="2"/>
+              <circle cx="110" cy="30" r="3.5" fill="#1e40af"/>
+              <circle cx="175" cy="100" r="3.5" fill="#ffffff" stroke="#1e40af" stroke-width="2"/>
+              <text x="38" y="116" font-size="11" fill="#475569">-1</text>
+              <text x="172" y="116" font-size="11" fill="#475569">1</text>
+              <text x="116" y="32" font-size="11" fill="#475569">1</text>
+            </svg>
+            <div class="graph-caption">偶でも奇でもない → $a_0, a_n, b_n$ 全部計算</div>
+          </div>
+        </div>
+        <div class="problem-controls">
+          <button class="toggle-btn" type="button" data-toggle-solution="sol-ex15-2" aria-expanded="false">
+            <span class="btn-label">解答・丁寧な解説を見る</span><span class="chevron">▼</span>
+          </button>
+          <button class="hint-btn" type="button" data-toggle-hint="hint-ex15-2">ヒントを見る</button>
+        </div>
+        <div id="hint-ex15-2" class="hint-box">
+          $[-1, 0)$ では $f(x)=0$ なので積分範囲は自動的に $[0, 1]$ だけになります！前の係数は $2$ ではなく $\frac{1}{L} = 1$ です（問1のちょうど半分になる点に注目）。
+        </div>
+      </div>
+      <div id="sol-ex15-2" class="solution-panel">
+        <div class="sol-step">
+          <div class="sol-step-title">Step 1：$L$ の決定と偶奇判別</div>
+          <p class="sol-note">周期 $2L=2 \implies L=1$。$f(x)$ は偶関数でも奇関数でもないため、$a_0, a_n, b_n$ をすべて求めます。$[-1,0)$ で $0$ なので積分は $\int_0^1$ のみになります。</p>
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 2：$a_0$ の計算</div>
+          $$a_0 = \frac{1}{1}\int_{-1}^{1} f(x)\,dx = \int_0^1 (1 - x)\,dx = \left[x - \frac{1}{2}x^2\right]_0^1 = \frac{1}{2}$$
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 3：$a_n$ の計算（問1のちょうど半分）</div>
+          $$\begin{aligned}
+          a_n &= \int_0^1 (1 - x)\cos n\pi x\,dx = \int_0^1 (1 - x)\left(\frac{1}{n\pi}\sin n\pi x\right)' dx \\
+          &= \left[\frac{1 - x}{n\pi}\sin n\pi x\right]_0^1 + \frac{1}{n\pi}\int_0^1 \sin n\pi x\,dx \\
+          &= 0 + \frac{1}{n\pi}\left[-\frac{1}{n\pi}\cos n\pi x\right]_0^1 = \frac{1 - (-1)^n}{n^2\pi^2}
+          \end{aligned}$$
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 4：$b_n$ の計算（部分積分）</div>
+          <p class="sol-note">$\sin n\pi x = \left(-\frac{1}{n\pi}\cos n\pi x\right)'$ とおきます。$(1-x)\cdot\left(-\frac{1}{n\pi}\right) = \frac{x-1}{n\pi}$ なので、$x=1$ で $0$、$x=0$ で $-\frac{1}{n\pi}$ を「引く」ため $+\frac{1}{n\pi}$ が残ります！</p>
+          $$\begin{aligned}
+          b_n &= \int_0^1 (1 - x)\sin n\pi x\,dx = \int_0^1 (1 - x)\left(-\frac{1}{n\pi}\cos n\pi x\right)' dx \\
+          &= \left[\frac{x - 1}{n\pi}\cos n\pi x\right]_0^1 - \frac{1}{n\pi}\int_0^1 \cos n\pi x\,dx \\
+          &= \left(0 - \frac{-1}{n\pi}\cos 0\right) - \frac{1}{n\pi}\left[\frac{1}{n\pi}\sin n\pi x\right]_0^1 = \frac{1}{n\pi} - 0 = \frac{1}{n\pi}
+          \end{aligned}$$
+        </div>
+        <div class="final-answer">
+          <span class="final-answer-label">最終解答（$\frac{a_0}{2} = \frac{1}{4}$ に注意！）</span>
+          $$f(x) \sim \frac{1}{4} + \sum_{n=1}^{\infty}\left\{\frac{1 - (-1)^n}{n^2\pi^2}\cos n\pi x + \frac{1}{n\pi}\sin n\pi x\right\}$$
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== 演習16-1 ==================== -->
+    <article id="ex16-1" class="problem-card" data-group="ex16">
+      <div class="problem-head">
+        <div class="problem-meta">
+          <span class="section-badge">演習問題16 - 問1</span>
+          <span class="tag">第3回・複素フーリエ級数</span>
+          <span class="tag must">$n=0$ 別計算</span>
+        </div>
+        <div class="problem-layout">
+          <div class="problem-statement">
+            周期 $2$ の次の関数 $f(x)\ (-1 \leqq x &lt; 1)$ の複素フーリエ級数を求めよ。
+            $$f(x) = \begin{cases} 0 &amp; (-1 \leqq x &lt; 0) \\ 1 &amp; (0 \leqq x &lt; 1) \end{cases}$$
+          </div>
+          <div class="graph-box">
+            <svg viewBox="0 0 220 130" aria-label="ステップ関数グラフ">
+              <line x1="15" y1="100" x2="205" y2="100" stroke="#94a3b8" stroke-width="1.2"/>
+              <line x1="110" y1="12" x2="110" y2="118" stroke="#94a3b8" stroke-width="1.2"/>
+              <line x1="45" y1="100" x2="110" y2="100" stroke="#1e40af" stroke-width="2.6"/>
+              <line x1="110" y1="35" x2="175" y2="35" stroke="#1e40af" stroke-width="2.6"/>
+              <line x1="110" y1="35" x2="110" y2="100" stroke="#94a3b8" stroke-dasharray="3,3" stroke-width="1.2"/>
+              <circle cx="45" cy="100" r="3.5" fill="#1e40af"/>
+              <circle cx="110" cy="100" r="3.5" fill="#ffffff" stroke="#1e40af" stroke-width="2"/>
+              <circle cx="110" cy="35" r="3.5" fill="#1e40af"/>
+              <circle cx="175" cy="35" r="3.5" fill="#ffffff" stroke="#1e40af" stroke-width="2"/>
+              <text x="38" y="116" font-size="11" fill="#475569">-1</text>
+              <text x="172" y="116" font-size="11" fill="#475569">1</text>
+              <text x="98" y="38" font-size="11" fill="#475569">1</text>
+            </svg>
+            <div class="graph-caption">周期 $2L=2 \Rightarrow \frac{1}{2L}=\frac{1}{2}$</div>
+          </div>
+        </div>
+        <div class="problem-controls">
+          <button class="toggle-btn" type="button" data-toggle-solution="sol-ex16-1" aria-expanded="false">
+            <span class="btn-label">解答・丁寧な解説を見る</span><span class="chevron">▼</span>
+          </button>
+          <button class="hint-btn" type="button" data-toggle-hint="hint-ex16-1">ヒントを見る</button>
+        </div>
+        <div id="hint-ex16-1" class="hint-box">
+          $\alpha_n = \frac{1}{2L}\int_{-L}^{L} f(x)e^{-i\frac{n\pi}{L}x}\,dx$ に $L=1$ を代入。$e^{-in\pi}=(-1)^n$ と $\frac{1}{-i}=i$ を使い、<strong>$n=0$（$\alpha_0$）を必ず別に計算</strong>します。
+        </div>
+      </div>
+      <div id="sol-ex16-1" class="solution-panel">
+        <div class="sol-step">
+          <div class="sol-step-title">Step 1：$n \neq 0$ のときの $\alpha_n$ を計算</div>
+          <p class="sol-note">周期 $2L=2 \implies L=1$。$[-1,0)$ で $f(x)=0$ なので積分は $[0,1]$ のみ。</p>
+          $$\begin{aligned}
+          \alpha_n &= \frac{1}{2L}\int_{-L}^{L} f(x)e^{-i\frac{n\pi}{L}x}\,dx = \frac{1}{2}\int_0^1 1\cdot e^{-in\pi x}\,dx \\
+          &= \frac{1}{2}\left[\frac{1}{-in\pi}e^{-in\pi x}\right]_0^1 = \frac{1}{-2in\pi}(e^{-in\pi} - e^0)
+          \end{aligned}$$
+          <p class="sol-note">ここで $e^{-in\pi} = \cos n\pi - i\sin n\pi = (-1)^n$、また $\dfrac{1}{-i} = i$ を適用すると：</p>
+          $$\alpha_n = i\frac{(-1)^n - 1}{2n\pi}$$
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 2：$n = 0$ のときの $\alpha_0$ を別に計算</div>
+          <p class="sol-note">上の式は分母に $n$ があるため $n=0$ を代入できません。必ず元の積分式で $n=0$（$e^0=1$）を計算します。</p>
+          $$\alpha_0 = \frac{1}{2}\int_0^1 1\,dx = \frac{1}{2}[x]_0^1 = \frac{1}{2}$$
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 3：複素フーリエ級数にまとめる</div>
+          <p class="sol-note">展開式では指数が<strong>プラス</strong>（$e^{+in\pi x}$）になります。$n=0$ の項 $\frac{1}{2}$ を前に出して、$\sum$ の下に $n \neq 0$ と書きます。</p>
+        </div>
+        <div class="final-answer">
+          <span class="final-answer-label">最終解答</span>
+          $$f(x) \sim \frac{1}{2} + \sum_{\substack{n=-\infty \\ n \neq 0}}^{\infty} i\frac{(-1)^n - 1}{2n\pi} e^{in\pi x}$$
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== 演習16-2 ==================== -->
+    <article id="ex16-2" class="problem-card" data-group="ex16">
+      <div class="problem-head">
+        <div class="problem-meta">
+          <span class="section-badge">演習問題16 - 問2</span>
+          <span class="tag">第3回・複素フーリエ級数</span>
+          <span class="tag must">部分積分＋$i$ の処理</span>
+        </div>
+        <div class="problem-layout">
+          <div class="problem-statement">
+            周期 $2$ の次の関数 $f(x)\ (-1 \leqq x &lt; 1)$ の複素フーリエ級数を求めよ。
+            $$f(x) = \begin{cases} 0 &amp; (-1 \leqq x &lt; 0) \\ x &amp; (0 \leqq x &lt; 1) \end{cases}$$
+          </div>
+          <div class="graph-box">
+            <svg viewBox="0 0 220 130" aria-label="片側xのグラフ">
+              <line x1="15" y1="100" x2="205" y2="100" stroke="#94a3b8" stroke-width="1.2"/>
+              <line x1="110" y1="12" x2="110" y2="118" stroke="#94a3b8" stroke-width="1.2"/>
+              <line x1="45" y1="100" x2="110" y2="100" stroke="#1e40af" stroke-width="2.6"/>
+              <line x1="110" y1="100" x2="175" y2="30" stroke="#1e40af" stroke-width="2.6"/>
+              <circle cx="45" cy="100" r="3.5" fill="#1e40af"/>
+              <circle cx="175" cy="30" r="3.5" fill="#ffffff" stroke="#1e40af" stroke-width="2"/>
+              <text x="38" y="116" font-size="11" fill="#475569">-1</text>
+              <text x="172" y="116" font-size="11" fill="#475569">1</text>
+              <text x="115" y="32" font-size="11" fill="#475569">1</text>
+            </svg>
+            <div class="graph-caption">区間 $[0,1]$ で $x e^{-in\pi x}$ を部分積分</div>
+          </div>
+        </div>
+        <div class="problem-controls">
+          <button class="toggle-btn" type="button" data-toggle-solution="sol-ex16-2" aria-expanded="false">
+            <span class="btn-label">解答・丁寧な解説を見る</span><span class="chevron">▼</span>
+          </button>
+          <button class="hint-btn" type="button" data-toggle-hint="hint-ex16-2">ヒントを見る</button>
+        </div>
+        <div id="hint-ex16-2" class="hint-box">
+          $(-in\pi)^2 = (-i)^2 (n\pi)^2 = -(n\pi)^2$ になるのが符号ミスの分かれ目です！落ち着いて1行ずつ展開しましょう。
+        </div>
+      </div>
+      <div id="sol-ex16-2" class="solution-panel">
+        <div class="sol-step">
+          <div class="sol-step-title">Step 1：$n \neq 0$ のときの $\alpha_n$ を部分積分で計算</div>
+          $$\begin{aligned}
+          \alpha_n &= \frac{1}{2}\int_0^1 x e^{-in\pi x}\,dx \\
+          &= \frac{1}{2}\left\{\left[\frac{x}{-in\pi}e^{-in\pi x}\right]_0^1 - \int_0^1 \frac{1}{-in\pi}e^{-in\pi x}\,dx\right\} \\
+          &= \frac{1}{2}\left\{\frac{e^{-in\pi}}{-in\pi} - \left[\frac{1}{(-in\pi)^2}e^{-in\pi x}\right]_0^1\right\} \\
+          &= \frac{1}{2}\left\{\frac{e^{-in\pi}}{-in\pi} - \frac{1}{(-in\pi)^2}(e^{-in\pi} - 1)\right\}
+          \end{aligned}$$
+          <p class="sol-note">ここで3つの変形を丁寧に確認します：<br>
+          ① $e^{-in\pi} = (-1)^n$<br>
+          ② $\dfrac{1}{-i} = i$ なので、第1項は $+i\dfrac{(-1)^n}{n\pi}$<br>
+          ③ $(-in\pi)^2 = (-i)^2 n^2\pi^2 = -(n\pi)^2$ なので、$-\dfrac{1}{(-in\pi)^2} = +\dfrac{1}{(n\pi)^2}$！</p>
+          $$\alpha_n = \frac{1}{2}\left\{\frac{(-1)^n - 1}{(n\pi)^2} + i\frac{(-1)^n}{n\pi}\right\}$$
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 2：$n = 0$ のときの $\alpha_0$ を別に計算</div>
+          $$\alpha_0 = \frac{1}{2}\int_0^1 x\,dx = \frac{1}{2}\left[\frac{x^2}{2}\right]_0^1 = \frac{1}{4}$$
+        </div>
+        <div class="final-answer">
+          <span class="final-answer-label">最終解答</span>
+          $$f(x) \sim \frac{1}{4} + \sum_{\substack{n=-\infty \\ n \neq 0}}^{\infty}\frac{1}{2}\left\{\frac{(-1)^n - 1}{(n\pi)^2} + i\frac{(-1)^n}{n\pi}\right\} e^{in\pi x}$$
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== 演習17-(1) ==================== -->
+    <article id="ex17-1" class="problem-card" data-group="ex17">
+      <div class="problem-head">
+        <div class="problem-meta">
+          <span class="section-badge">演習問題17 - (1)</span>
+          <span class="tag">第4回・フーリエ変換の証明</span>
+          <span class="tag tip">平行移動則</span>
+        </div>
+        <div class="problem-statement">
+          $\mathcal{F}[f(x)] = F(u)$ のとき、次式を証明せよ。（$a$ は実数）
+          $$\mathcal{F}[f(x - a)] = e^{-iau} F(u)$$
+        </div>
+        <div class="problem-controls">
+          <button class="toggle-btn" type="button" data-toggle-solution="sol-ex17-1" aria-expanded="false">
+            <span class="btn-label">解答・丁寧な解説を見る</span><span class="chevron">▼</span>
+          </button>
+          <button class="hint-btn" type="button" data-toggle-hint="hint-ex17-1">ヒントを見る</button>
+        </div>
+        <div id="hint-ex17-1" class="hint-box">
+          定義式を書いて、$t = x - a$（つまり $x = t + a,\ dx = dt$）と置換積分するだけです！
+        </div>
+      </div>
+      <div id="sol-ex17-1" class="solution-panel">
+        <div class="sol-step">
+          <div class="sol-step-title">証明（置換積分 $t = x - a$）</div>
+          <p class="sol-note">フーリエ変換の定義に $f(x-a)$ を入れ、指数部分を $e^{-iux} = e^{-iu(x-a)} e^{-iua}$ に分けます（$x = t+a$ として $t$ に置換すると積分範囲も $-\infty \to \infty$ のまま変わりません）。</p>
+          $$\begin{aligned}
+          \mathcal{F}[f(x - a)] &= \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} f(x - a) e^{-iux}\,dx \\
+          &= \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} f(x - a) e^{-iu(x - a)} e^{-iua}\,dx \\
+          &= e^{-iau} \cdot \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} f(x - a) e^{-iu(x - a)}\,dx \\
+          &= e^{-iau} \cdot \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} f(t) e^{-iut}\,dt \qquad (t = x - a,\ dt = dx) \\
+          &= e^{-iau} F(u) \qquad \text{（証明終）}
+          \end{aligned}$$
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== 演習17-(2) ==================== -->
+    <article id="ex17-2" class="problem-card" data-group="ex17">
+      <div class="problem-head">
+        <div class="problem-meta">
+          <span class="section-badge">演習問題17 - (2)</span>
+          <span class="tag">第4回・フーリエ変換の証明</span>
+          <span class="tag tip">周波数シフト則</span>
+        </div>
+        <div class="problem-statement">
+          $\mathcal{F}[f(x)] = F(u)$ のとき、次式を証明せよ。（$a$ は実数）
+          $$\mathcal{F}[e^{iax} f(x)] = F(u - a)$$
+        </div>
+        <div class="problem-controls">
+          <button class="toggle-btn" type="button" data-toggle-solution="sol-ex17-2" aria-expanded="false">
+            <span class="btn-label">解答・丁寧な解説を見る</span><span class="chevron">▼</span>
+          </button>
+          <button class="hint-btn" type="button" data-toggle-hint="hint-ex17-2">ヒントを見る</button>
+        </div>
+        <div id="hint-ex17-2" class="hint-box">
+          一番短い証明！定義式に代入して、2つの指数関数 $e^{iax}$ と $e^{-iux}$ を指数法則で1つにまとめるだけです。
+        </div>
+      </div>
+      <div id="sol-ex17-2" class="solution-panel">
+        <div class="sol-step">
+          <div class="sol-step-title">証明（指数法則でまとめるだけ）</div>
+          <p class="sol-note">$e^{iax} e^{-iux} = e^{i(a-u)x} = e^{-i(u-a)x}$ と変形すると、定義式の $u$ がそのまま $(u-a)$ に置き換わった形になります。</p>
+          $$\begin{aligned}
+          \mathcal{F}[e^{iax} f(x)] &= \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} e^{iax} f(x) e^{-iux}\,dx \\
+          &= \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} f(x) e^{-i(u - a)x}\,dx \\
+          &= F(u - a) \qquad \text{（証明終）}
+          \end{aligned}$$
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== 演習17-(3) ==================== -->
+    <article id="ex17-3" class="problem-card" data-group="ex17">
+      <div class="problem-head">
+        <div class="problem-meta">
+          <span class="section-badge">演習問題17 - (3)</span>
+          <span class="tag">第4回・フーリエ変換の証明</span>
+          <span class="tag must">微分則・重要証明</span>
+        </div>
+        <div class="problem-statement">
+          $\mathcal{F}[f(x)] = F(u)$ のとき、次式を証明せよ。（$n$ は自然数）
+          $$\mathcal{F}[f^{(n)}(x)] = (iu)^n F(u)$$
+        </div>
+        <div class="problem-controls">
+          <button class="toggle-btn" type="button" data-toggle-solution="sol-ex17-3" aria-expanded="false">
+            <span class="btn-label">解答・丁寧な解説を見る</span><span class="chevron">▼</span>
+          </button>
+          <button class="hint-btn" type="button" data-toggle-hint="hint-ex17-3">ヒントを見る</button>
+        </div>
+        <div id="hint-ex17-3" class="hint-box">
+          まず1階微分 $\mathcal{F}[f'(x)]$ を部分積分します。端点 $\big[f(x)e^{-iux}\big]_{-\infty}^{\infty}$ が $0$ になる理由（$\int_{-\infty}^{\infty}|f(x)|dx &lt; \infty \Rightarrow \lim_{x\to\pm\infty} f(x)=0$ かつ $|e^{-iux}|=1$）を明記するのが満点ポイント！
+        </div>
+      </div>
+      <div id="sol-ex17-3" class="solution-panel">
+        <div class="sol-step">
+          <div class="sol-step-title">Step 1：まず $n = 1$（1階微分）を部分積分で示す</div>
+          <p class="sol-note">$(e^{-iux})' = -iu e^{-iux}$ なので、部分積分のマイナスと合わさって $+iu$ になります。</p>
+          $$\begin{aligned}
+          \mathcal{F}[f'(x)] &= \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} f'(x) e^{-iux}\,dx \\
+          &= \frac{1}{\sqrt{2\pi}}\Big[f(x)e^{-iux}\Big]_{-\infty}^{\infty} - \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} f(x)(-iu)e^{-iux}\,dx \\
+          &= \frac{1}{\sqrt{2\pi}}\Big[f(x)e^{-iux}\Big]_{-\infty}^{\infty} + iu F(u)
+          \end{aligned}$$
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 2：端点項が $0$ になる理由を明記する（超重要！）</div>
+          <p class="sol-note">フーリエ変換が存在する条件より $\displaystyle\int_{-\infty}^{\infty} |f(x)|\,dx &lt; \infty$ なので、$\displaystyle\lim_{x \to \pm\infty} f(x) = 0$。また $|e^{-iux}| = 1$ なので、$\Big[f(x)e^{-iux}\Big]_{-\infty}^{\infty} = 0$ となる。</p>
+          $$\therefore\ \mathcal{F}[f'(x)] = iu F(u)$$
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 3：これを $n$ 回繰り返す</div>
+          $$\begin{aligned}
+          \mathcal{F}[f^{(n)}(x)] &= iu\,\mathcal{F}[f^{(n-1)}(x)] = (iu)^2 \mathcal{F}[f^{(n-2)}(x)] = \cdots \\
+          &= (iu)^n \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} f(x)e^{-iux}\,dx = (iu)^n F(u) \qquad \text{（証明終）}
+          \end{aligned}$$
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== 演習18-1 ==================== -->
+    <article id="ex18-1" class="problem-card" data-group="ex18">
+      <div class="problem-head">
+        <div class="problem-meta">
+          <span class="section-badge">演習問題18 - 問1</span>
+          <span class="tag">第5回・フーリエ変換の計算</span>
+          <span class="tag must">$\omega=0$ 場合分け</span>
+        </div>
+        <div class="problem-layout">
+          <div class="problem-statement">
+            次の関数 $f(x)$ のフーリエ変換を求めよ。
+            $$f(x) = \begin{cases} 0 &amp; (x &lt; 0) \\ 1 &amp; (0 \leqq x \leqq 1) \\ 0 &amp; (x &gt; 1) \end{cases}$$
+          </div>
+          <div class="graph-box">
+            <svg viewBox="0 0 220 130" aria-label="区間0-1矩形パルス">
+              <line x1="15" y1="100" x2="205" y2="100" stroke="#94a3b8" stroke-width="1.2"/>
+              <line x1="85" y1="12" x2="85" y2="118" stroke="#94a3b8" stroke-width="1.2"/>
+              <line x1="25" y1="100" x2="85" y2="100" stroke="#1e40af" stroke-width="2.4"/>
+              <line x1="85" y1="35" x2="150" y2="35" stroke="#1e40af" stroke-width="2.8"/>
+              <line x1="150" y1="100" x2="195" y2="100" stroke="#1e40af" stroke-width="2.4"/>
+              <line x1="150" y1="35" x2="150" y2="100" stroke="#94a3b8" stroke-dasharray="3,3" stroke-width="1.2"/>
+              <circle cx="85" cy="35" r="3.5" fill="#1e40af"/>
+              <circle cx="150" cy="35" r="3.5" fill="#1e40af"/>
+              <circle cx="85" cy="100" r="3.5" fill="#fff" stroke="#1e40af" stroke-width="2"/>
+              <circle cx="150" cy="100" r="3.5" fill="#fff" stroke="#1e40af" stroke-width="2"/>
+              <text x="147" y="116" font-size="11" fill="#475569">1</text>
+              <text x="72" y="38" font-size="11" fill="#475569">1</text>
+            </svg>
+            <div class="graph-caption">偶でも奇でもない → 定義式で積分</div>
+          </div>
+        </div>
+        <div class="problem-controls">
+          <button class="toggle-btn" type="button" data-toggle-solution="sol-ex18-1" aria-expanded="false">
+            <span class="btn-label">解答・丁寧な解説を見る</span><span class="chevron">▼</span>
+          </button>
+          <button class="hint-btn" type="button" data-toggle-hint="hint-ex18-1">ヒントを見る</button>
+        </div>
+        <div id="hint-ex18-1" class="hint-box">
+          $[0,1]$ の区間だけ $1$ なので $\frac{1}{\sqrt{2\pi}}\int_0^1 e^{-i\omega x}\,dx$ を計算します。分母に $\omega$ が出るので、$\omega = 0$ の場合 $F(0)$ も忘れずに！
+        </div>
+      </div>
+      <div id="sol-ex18-1" class="solution-panel">
+        <div class="sol-step">
+          <div class="sol-step-title">Step 1：$\omega \neq 0$ のときの計算</div>
+          <p class="sol-note">偶関数でも奇関数でもないので定義式にそのまま代入します。</p>
+          $$\begin{aligned}
+          F(\omega) &= \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} f(x)e^{-i\omega x}\,dx = \frac{1}{\sqrt{2\pi}}\int_0^1 e^{-i\omega x}\,dx \\
+          &= \frac{1}{\sqrt{2\pi}}\left[\frac{1}{-i\omega}e^{-i\omega x}\right]_0^1 = \frac{1}{\sqrt{2\pi}}\cdot\frac{e^{-i\omega} - 1}{-i\omega} \\
+          &= \frac{1}{\sqrt{2\pi}}\frac{1 - e^{-i\omega}}{i\omega} \qquad (\omega \neq 0)
+          \end{aligned}$$
+          <p class="sol-note">※ 分母のマイナスを分子に吸収させて $-(e^{-i\omega}-1) = 1 - e^{-i\omega}$ にするとスッキリします。</p>
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 2：$\omega = 0$ のときの計算（忘れずに！）</div>
+          $$F(0) = \frac{1}{\sqrt{2\pi}}\int_0^1 e^0\,dx = \frac{1}{\sqrt{2\pi}}[x]_0^1 = \frac{1}{\sqrt{2\pi}}$$
+        </div>
+        <div class="final-answer">
+          <span class="final-answer-label">最終解答</span>
+          $$F(\omega) = \begin{cases} \dfrac{1 - e^{-i\omega}}{\sqrt{2\pi}\,i\omega} &amp; (\omega \neq 0) \\[8pt] \dfrac{1}{\sqrt{2\pi}} &amp; (\omega = 0) \end{cases}$$
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== 演習18-2 ==================== -->
+    <article id="ex18-2" class="problem-card" data-group="ex18">
+      <div class="problem-head">
+        <div class="problem-meta">
+          <span class="section-badge">演習問題18 - 問2</span>
+          <span class="tag">第5回・フーリエ正弦変換</span>
+          <span class="tag tip">奇関数・$-iS(\omega)$</span>
+        </div>
+        <div class="problem-layout">
+          <div class="problem-statement">
+            次の関数 $f(x)$ のフーリエ変換を求めよ。
+            $$f(x) = \begin{cases} x &amp; (|x| \leqq 1) \\ 0 &amp; (|x| &gt; 1) \end{cases}$$
+          </div>
+          <div class="graph-box">
+            <svg viewBox="0 0 220 130" aria-label="奇関数xのパルス">
+              <line x1="15" y1="65" x2="205" y2="65" stroke="#94a3b8" stroke-width="1.2"/>
+              <line x1="110" y1="10" x2="110" y2="120" stroke="#94a3b8" stroke-width="1.2"/>
+              <line x1="20" y1="65" x2="60" y2="65" stroke="#1e40af" stroke-width="2.2"/>
+              <line x1="60" y1="105" x2="160" y2="25" stroke="#1e40af" stroke-width="2.8"/>
+              <line x1="160" y1="65" x2="200" y2="65" stroke="#1e40af" stroke-width="2.2"/>
+              <line x1="60" y1="65" x2="60" y2="105" stroke="#94a3b8" stroke-dasharray="3,3" stroke-width="1.2"/>
+              <line x1="160" y1="25" x2="160" y2="65" stroke="#94a3b8" stroke-dasharray="3,3" stroke-width="1.2"/>
+              <circle cx="60" cy="105" r="3.5" fill="#1e40af"/>
+              <circle cx="160" cy="25" r="3.5" fill="#1e40af"/>
+              <circle cx="60" cy="65" r="3.5" fill="#fff" stroke="#1e40af" stroke-width="2"/>
+              <circle cx="160" cy="65" r="3.5" fill="#fff" stroke="#1e40af" stroke-width="2"/>
+              <text x="52" y="57" font-size="11" fill="#475569">-1</text>
+              <text x="157" y="80" font-size="11" fill="#475569">1</text>
+            </svg>
+            <div class="graph-caption">原点対称 → 奇関数（$-iS(\omega)$）</div>
+          </div>
+        </div>
+        <div class="problem-controls">
+          <button class="toggle-btn" type="button" data-toggle-solution="sol-ex18-2" aria-expanded="false">
+            <span class="btn-label">解答・丁寧な解説を見る</span><span class="chevron">▼</span>
+          </button>
+          <button class="hint-btn" type="button" data-toggle-hint="hint-ex18-2">ヒントを見る</button>
+        </div>
+        <div id="hint-ex18-2" class="hint-box">
+          奇関数なので $F(\omega) = -i\,S(\omega) = -\sqrt{\frac{2}{\pi}}i\int_0^1 x\sin\omega x\,dx$ を使うと計算が超ラクです！$\omega=0$ のときは $F(0)=0$。
+        </div>
+      </div>
+      <div id="sol-ex18-2" class="solution-panel">
+        <div class="sol-step">
+          <div class="sol-step-title">Step 1：奇関数なのでフーリエ正弦変換を使う（$\omega \neq 0$）</div>
+          <p class="sol-note">$f(x)$ は奇関数なので、$F(\omega) = -i\,S(\omega) = -\sqrt{\frac{2}{\pi}}i\int_0^\infty f(x)\sin\omega x\,dx$ に当てはめて部分積分します。</p>
+          $$\begin{aligned}
+          F(\omega) &= -\sqrt{\frac{2}{\pi}}i \int_0^1 x\sin\omega x\,dx \\
+          &= -\sqrt{\frac{2}{\pi}}i \left\{\left[-\frac{x}{\omega}\cos\omega x\right]_0^1 + \int_0^1 \frac{1}{\omega}\cos\omega x\,dx\right\} \\
+          &= -\sqrt{\frac{2}{\pi}}i \left\{-\frac{1}{\omega}\cos\omega + \left[\frac{1}{\omega^2}\sin\omega x\right]_0^1\right\} \\
+          &= -\sqrt{\frac{2}{\pi}}i \left(-\frac{\cos\omega}{\omega} + \frac{\sin\omega}{\omega^2}\right) = \sqrt{\frac{2}{\pi}}i\left(\frac{\cos\omega}{\omega} - \frac{\sin\omega}{\omega^2}\right)
+          \end{aligned}$$
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 2：指数関数形に書き換える場合（配布解答の最終形）</div>
+          <p class="sol-note">上の三角関数形のままでも本質的に同じですが、配布解答ではオイラーの公式 $\cos\omega=\frac{e^{i\omega}+e^{-i\omega}}{2},\ \sin\omega=\frac{e^{i\omega}-e^{-i\omega}}{2i}$ を使って次のように整理しています：</p>
+          $$\begin{aligned}
+          F(\omega) &= \sqrt{\frac{2}{\pi}}i \left\{\frac{1}{\omega}\frac{e^{i\omega}+e^{-i\omega}}{2} - \frac{1}{i\omega^2}\frac{e^{i\omega}-e^{-i\omega}}{2}\right\} \\
+          &= \frac{1}{\sqrt{2\pi}}\left\{\frac{i}{\omega}(e^{i\omega}+e^{-i\omega}) - \frac{1}{\omega^2}(e^{i\omega}-e^{-i\omega})\right\} \\
+          &= \frac{(i\omega - 1)e^{i\omega} + (i\omega + 1)e^{-i\omega}}{\sqrt{2\pi}\,\omega^2} \qquad (\omega \neq 0)
+          \end{aligned}$$
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 3：$\omega = 0$ のときの計算</div>
+          $$F(0) = -\sqrt{\frac{2}{\pi}}i\int_0^1 x\sin 0\,dx = 0$$
+        </div>
+        <div class="final-answer">
+          <span class="final-answer-label">最終解答</span>
+          $$F(\omega) = \begin{cases} \sqrt{\dfrac{2}{\pi}}i\left(\dfrac{\cos\omega}{\omega} - \dfrac{\sin\omega}{\omega^2}\right) = \dfrac{(i\omega - 1)e^{i\omega} + (i\omega + 1)e^{-i\omega}}{\sqrt{2\pi}\,\omega^2} &amp; (\omega \neq 0) \\[10pt] 0 &amp; (\omega = 0) \end{cases}$$
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== 演習19-1 ==================== -->
+    <article id="ex19-1" class="problem-card" data-group="ex19">
+      <div class="problem-head">
+        <div class="problem-meta">
+          <span class="section-badge">演習問題19 - 問1</span>
+          <span class="tag">第6回・性質の応用</span>
+          <span class="tag tip">周波数微分 $\mathcal{F}[(-ix)^n f]=F^{(n)}$</span>
+        </div>
+        <div class="problem-statement">
+          フーリエ変換の性質および $\mathcal{F}\!\left[e^{-\frac{x^2}{2}}\right] = e^{-\frac{\omega^2}{2}}$ を用いて、関数 $f(x) = x e^{-\frac{x^2}{2}}$ のフーリエ変換を求めよ。
+        </div>
+        <div class="problem-controls">
+          <button class="toggle-btn" type="button" data-toggle-solution="sol-ex19-1" aria-expanded="false">
+            <span class="btn-label">解答・丁寧な解説を見る</span><span class="chevron">▼</span>
+          </button>
+          <button class="hint-btn" type="button" data-toggle-hint="hint-ex19-1">ヒントを見る</button>
+        </div>
+        <div id="hint-ex19-1" class="hint-box">
+          「$x$ が掛かった関数」を見たら、性質(6) $\mathcal{F}[(-ix)^n g(x)] = G^{(n)}(\omega)$ で $n=1$！両辺を $-i$ で割ると $\mathcal{F}[x g(x)] = i G'(\omega)$ になります。
+        </div>
+      </div>
+      <div id="sol-ex19-1" class="solution-panel">
+        <div class="sol-step">
+          <div class="sol-step-title">Step 1：ベースになる関数をおく</div>
+          <p class="sol-note">$g(x) = e^{-\frac{x^2}{2}}$ とおくと、公式より $G(\omega) = \mathcal{F}[g(x)] = e^{-\frac{\omega^2}{2}}$ です。</p>
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 2：周波数微分の性質（$n=1$）を適用する</div>
+          <p class="sol-note">性質 $\mathcal{F}[(-ix)^n g(x)] = G^{(n)}(\omega)$ に $n=1$ を代入します。</p>
+          $$\mathcal{F}[-ix g(x)] = G'(\omega)$$
+          <p class="sol-note">線形性より $-i$ を外に出して両辺を $-i$ で割ります（$\dfrac{1}{-i} = i$ に注意！）。</p>
+          $$\mathcal{F}[x g(x)] = \frac{1}{-i}G'(\omega) = i\,G'(\omega)$$
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 3：$G'(\omega)$ を合成関数の微分で計算して代入</div>
+          $$G'(\omega) = \frac{d}{d\omega}\left(e^{-\frac{\omega^2}{2}}\right) = \left(-\frac{2\omega}{2}\right)e^{-\frac{\omega^2}{2}} = -\omega e^{-\frac{\omega^2}{2}}$$
+          $$\therefore\ \mathcal{F}\!\left[x e^{-\frac{x^2}{2}}\right] = i\left(-\omega e^{-\frac{\omega^2}{2}}\right) = -i\omega e^{-\frac{\omega^2}{2}}$$
+        </div>
+        <div class="final-answer">
+          <span class="final-answer-label">最終解答</span>
+          $$\mathcal{F}\!\left[x e^{-\frac{x^2}{2}}\right] = -i\omega e^{-\frac{\omega^2}{2}}$$
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== 演習19-2 ==================== -->
+    <article id="ex19-2" class="problem-card" data-group="ex19">
+      <div class="problem-head">
+        <div class="problem-meta">
+          <span class="section-badge">演習問題19 - 問2</span>
+          <span class="tag">第6回・合成積</span>
+          <span class="tag must">第7回に直結！</span>
+        </div>
+        <div class="problem-statement">
+          フーリエ変換の性質および $\mathcal{F}\!\left[e^{-\frac{x^2}{2}}\right] = e^{-\frac{\omega^2}{2}}$ を用いて、次の関数 $f(x)$ のフーリエ変換を求めよ。
+          $$f(x) = e^{-\frac{x^2}{4a}} * e^{-\frac{x^2}{4kt}} \qquad (a, k, t \text{ は正の定数})$$
+        </div>
+        <div class="problem-controls">
+          <button class="toggle-btn" type="button" data-toggle-solution="sol-ex19-2" aria-expanded="false">
+            <span class="btn-label">解答・丁寧な解説を見る</span><span class="chevron">▼</span>
+          </button>
+          <button class="hint-btn" type="button" data-toggle-hint="hint-ex19-2">ヒントを見る</button>
+        </div>
+        <div id="hint-ex19-2" class="hint-box">
+          ① それぞれを相似性 $\mathcal{F}[e^{-\alpha x^2}] = \frac{1}{\sqrt{2\alpha}}e^{-\frac{\omega^2}{4\alpha}}$ で変換<br>
+          ② 合成積の公式 $\mathcal{F}[g * h] = \sqrt{2\pi}\,G(\omega)H(\omega)$ で掛け合わせる（$\sqrt{2\pi}$ を忘れずに！）。
+        </div>
+      </div>
+      <div id="sol-ex19-2" class="solution-panel">
+        <div class="sol-step">
+          <div class="sol-step-title">Step 1：2つのガウス関数をそれぞれフーリエ変換する</div>
+          <p class="sol-note">相似性から導ける公式 $\mathcal{F}[e^{-\alpha x^2}] = \dfrac{1}{\sqrt{2\alpha}}e^{-\frac{\omega^2}{4\alpha}}\ (\alpha&gt;0)$ を使います（答案では $e^{-\frac{x^2}{4a}} = e^{-\frac{1}{2}\left(\frac{x}{\sqrt{2a}}\right)^2}$ と変形して相似性を示してもOK）。</p>
+          <p class="sol-note">・$g(x) = e^{-\frac{x^2}{4a}}$（$\alpha = \frac{1}{4a}$）：</p>
+          $$G(\omega) = \mathcal{F}\!\left[e^{-\frac{x^2}{4a}}\right] = \frac{1}{\sqrt{2\cdot\frac{1}{4a}}} e^{-\frac{\omega^2}{4\cdot\frac{1}{4a}}} = \sqrt{2a}\, e^{-a\omega^2}$$
+          <p class="sol-note">・$h(x) = e^{-\frac{x^2}{4kt}}$（$\alpha = \frac{1}{4kt}$）：</p>
+          $$H(\omega) = \mathcal{F}\!\left[e^{-\frac{x^2}{4kt}}\right] = \frac{1}{\sqrt{2\cdot\frac{1}{4kt}}} e^{-\frac{\omega^2}{4\cdot\frac{1}{4kt}}} = \sqrt{2kt}\, e^{-kt\omega^2}$$
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 2：合成積のフーリエ変換公式に代入して整理</div>
+          <p class="sol-note">$\mathcal{F}[g(x)*h(x)] = \sqrt{2\pi}\,G(\omega)H(\omega)$ を使います。</p>
+          $$\begin{aligned}
+          \mathcal{F}[f(x)] &= \sqrt{2\pi}\, G(\omega) H(\omega) \\
+          &= \sqrt{2\pi} \left(\sqrt{2a}\,e^{-a\omega^2}\right)\left(\sqrt{2kt}\,e^{-kt\omega^2}\right) \\
+          &= \sqrt{2\pi}\sqrt{4akt}\, e^{-(a+kt)\omega^2} \\
+          &= 2\sqrt{2\pi akt}\, e^{-(a+kt)\omega^2}
+          \end{aligned}$$
+        </div>
+        <div class="final-answer">
+          <span class="final-answer-label">最終解答</span>
+          $$\mathcal{F}[f(x)] = 2\sqrt{2\pi akt}\, e^{-(a+kt)\omega^2}$$
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== 演習20-1 ==================== -->
+    <article id="ex20-1" class="problem-card" data-group="ex20" style="border-color: #fda4af;">
+      <div class="problem-head">
+        <div class="problem-meta">
+          <span class="section-badge rose">演習問題20 - 問1（超重要）</span>
+          <span class="tag must">第7回・熱伝導方程式</span>
+          <span class="tag tip">4ステップ定石</span>
+        </div>
+        <div class="problem-statement">
+          次の熱伝導方程式を $(\quad)$ 内の初期条件のもとで解きなさい。ただし、$t &gt; 0,\ -\infty &lt; x &lt; \infty$ とする。なお、フーリエ変換の性質や公式 $\mathcal{F}\!\left[e^{-\frac{x^2}{2}}\right] = e^{-\frac{\omega^2}{2}}$ を用いてよいこととする。
+          $$\frac{\partial u(x,t)}{\partial t} = \frac{\partial^2 u(x,t)}{\partial x^2} \qquad \left(u(x,0) = e^{-\frac{x^2}{2}}\right)$$
+        </div>
+        <div class="problem-controls">
+          <button class="toggle-btn" type="button" data-toggle-solution="sol-ex20-1" aria-expanded="false">
+            <span class="btn-label">解答・丁寧な解説を見る</span><span class="chevron">▼</span>
+          </button>
+          <button class="hint-btn" type="button" data-toggle-hint="hint-ex20-1">ヒントを見る</button>
+        </div>
+        <div id="hint-ex20-1" class="hint-box">
+          $k=1$ の熱伝導方程式です！4ステップ通りに進め、$U(\omega,t) = e^{-\left(\frac{1}{2}+t\right)\omega^2}$ を得たら、指数を $-\frac{1}{2}\big(\sqrt{1+2t}\,\omega\big)^2$ と変形して相似性で逆フーリエ変換しましょう！
+        </div>
+      </div>
+      <div id="sol-ex20-1" class="solution-panel">
+        <div class="sol-step">
+          <div class="sol-step-title">Step 1：両辺を $x$ に関してフーリエ変換する</div>
+          <p class="sol-note">$u(x,t)$ の $x$ に関するフーリエ変換を $U(\omega, t)$ とおき、微分と積分の順序を交換できるとすると：</p>
+          $$\mathcal{F}\!\left[\frac{\partial u}{\partial t}\right] = \frac{\partial U(\omega, t)}{\partial t}$$
+          <p class="sol-note">また、微分のフーリエ変換の性質 $\mathcal{F}[f^{(n)}(x)] = (i\omega)^n F(\omega)$（$n=2$）より：</p>
+          $$\mathcal{F}\!\left[\frac{\partial^2 u}{\partial x^2}\right] = (i\omega)^2 U(\omega, t) = -\omega^2 U(\omega, t)$$
+          <p class="sol-note">よって、元の熱伝導方程式は次の方程式に変わる：</p>
+          $$\frac{\partial U(\omega, t)}{\partial t} = -\omega^2 U(\omega, t)$$
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 2：$t$ に関する1階常微分方程式を解く</div>
+          <p class="sol-note">$\omega$ を定数とみて解くと、未知関数 $C(\omega)$ を用いて：</p>
+          $$U(\omega, t) = C(\omega)\, e^{-\omega^2 t}$$
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 3：初期条件 $t=0$ から $C(\omega)$ を決定する</div>
+          <p class="sol-note">$t = 0$ を代入すると $U(\omega, 0) = C(\omega) = \mathcal{F}[u(x,0)] = \mathcal{F}\!\left[e^{-\frac{x^2}{2}}\right] = e^{-\frac{\omega^2}{2}}$。よって：</p>
+          $$U(\omega, t) = e^{-\frac{\omega^2}{2}} e^{-\omega^2 t} = e^{-\left(\frac{1}{2} + t\right)\omega^2}$$
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 4：相似性とガウス公式で逆フーリエ変換する（ここが肝！）</div>
+          <p class="sol-note">指数の係数を $-\frac{1}{2}(\text{何か}\cdot\omega)^2$ の形に揃えます。$\frac{1}{2}+t = \frac{1+2t}{2}$ なので、$\sqrt{1+2t}\,\omega$ が中に入ります！</p>
+          $$\begin{aligned}
+          U(\omega, t) &= e^{-\left(\frac{1}{2}+t\right)\omega^2} = e^{-\frac{1}{2}\left(\sqrt{1+2t}\,\omega\right)^2}
+          \end{aligned}$$
+          <p class="sol-note">相似性 $\mathcal{F}[f(bx)] = \dfrac{1}{|b|}F\!\left(\dfrac{\omega}{b}\right)$ を逆向きに使います。$\dfrac{\omega}{b} = \sqrt{1+2t}\,\omega \implies b = \dfrac{1}{\sqrt{1+2t}}$、また $\dfrac{1}{|b|} = \sqrt{1+2t}$ なので、両辺を $\sqrt{1+2t}$ で割ると：</p>
+          $$\begin{aligned}
+          U(\omega, t) &= \frac{1}{\sqrt{1+2t}} \mathcal{F}\!\left[e^{-\frac{1}{2}\left(\frac{x}{\sqrt{1+2t}}\right)^2}\right] \\
+          &= \mathcal{F}\!\left[\frac{1}{\sqrt{1+2t}}\, e^{-\frac{x^2}{2(1+2t)}}\right] = \mathcal{F}\!\left[\frac{1}{\sqrt{1+2t}}\, e^{-\frac{x^2}{2+4t}}\right]
+          \end{aligned}$$
+          <p class="sol-note">※ 公式ページの「逆変換チート公式 $e^{-A\omega^2} = \mathcal{F}\!\left[\frac{1}{\sqrt{2A}}e^{-\frac{x^2}{4A}}\right]$」で $A = \frac{1}{2}+t$ とおいても、$2A = 1+2t,\ 4A = 2+4t$ となり一瞬で検算できます！</p>
+        </div>
+        <div class="final-answer">
+          <span class="final-answer-label">最終解答</span>
+          $$u(x,t) = \frac{1}{\sqrt{1+2t}}\, e^{-\frac{x^2}{2+4t}}$$
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== スライド重要例題1（第2回例題2） ==================== -->
+    <article id="slide-2-2" class="problem-card" data-group="slide">
+      <div class="problem-head">
+        <div class="problem-meta">
+          <span class="section-badge amber">スライド重要例題</span>
+          <span class="tag">第2回 例題2</span>
+          <span class="tag tip">区間 $[0,2)$・部分積分2回</span>
+        </div>
+        <div class="problem-statement">
+          次の周期 $2$ の関数 $f(x)\ (0 \leqq x &lt; 2)$ のフーリエ級数を求めよ。
+          $$f(x) = x^2 \qquad (0 \leqq x &lt; 2)$$
+        </div>
+        <div class="problem-controls">
+          <button class="toggle-btn" type="button" data-toggle-solution="sol-slide-2-2" aria-expanded="false">
+            <span class="btn-label">解答・丁寧な解説を見る</span><span class="chevron">▼</span>
+          </button>
+          <button class="hint-btn" type="button" data-toggle-hint="hint-slide-2-2">ヒントを見る</button>
+        </div>
+        <div id="hint-slide-2-2" class="hint-box">
+          周期 $2L=2 \implies L=1$。区間が $[0, 2)$ なのでそのまま $\int_0^2$ で積分し、$x^2$ は部分積分を2回行います。$\sin 2n\pi = 0,\ \cos 2n\pi = 1$ なので非常にキレイに消えます！
+        </div>
+      </div>
+      <div id="sol-slide-2-2" class="solution-panel">
+        <div class="sol-step">
+          <div class="sol-step-title">Step 1：$a_0$ の計算（$L=1$、積分範囲 $[0,2]$）</div>
+          $$a_0 = \frac{1}{1}\int_0^2 x^2\,dx = \left[\frac{1}{3}x^3\right]_0^2 = \frac{8}{3}$$
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 2：$a_n$ の計算（部分積分2回）</div>
+          $$\begin{aligned}
+          a_n &= \int_0^2 x^2 \cos n\pi x\,dx \\
+          &= \left[\frac{x^2}{n\pi}\sin n\pi x\right]_0^2 - \frac{2}{n\pi}\int_0^2 x\sin n\pi x\,dx \\
+          &= 0 + \frac{2}{(n\pi)^2}\Big[x\cos n\pi x\Big]_0^2 - \frac{2}{(n\pi)^2}\int_0^2 \cos n\pi x\,dx \\
+          &= \frac{2}{n^2\pi^2}(2\cos 2n\pi - 0) - \frac{2}{n^3\pi^3}\Big[\sin n\pi x\Big]_0^2 = \frac{4}{n^2\pi^2} \qquad (\because \cos 2n\pi = 1)
+          \end{aligned}$$
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 3：$b_n$ の計算（部分積分2回）</div>
+          $$\begin{aligned}
+          b_n &= \int_0^2 x^2 \sin n\pi x\,dx \\
+          &= \left[-\frac{x^2}{n\pi}\cos n\pi x\right]_0^2 + \frac{2}{n\pi}\int_0^2 x\cos n\pi x\,dx \\
+          &= -\frac{4}{n\pi}\cos 2n\pi + \frac{2}{(n\pi)^2}\Big[x\sin n\pi x\Big]_0^2 - \frac{2}{(n\pi)^2}\int_0^2 \sin n\pi x\,dx \\
+          &= -\frac{4}{n\pi} + 0 + \frac{2}{n^3\pi^3}\Big[\cos n\pi x\Big]_0^2 = -\frac{4}{n\pi} \qquad (\because \cos 2n\pi - \cos 0 = 1 - 1 = 0)
+          \end{aligned}$$
+        </div>
+        <div class="final-answer">
+          <span class="final-answer-label">最終解答（$\frac{a_0}{2} = \frac{4}{3}$）</span>
+          $$f(x) \sim \frac{4}{3} + \frac{4}{\pi^2}\sum_{n=1}^{\infty}\frac{1}{n^2}\cos n\pi x - \frac{4}{\pi}\sum_{n=1}^{\infty}\frac{1}{n}\sin n\pi x$$
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== スライド重要例題2（第6回例題2） ==================== -->
+    <article id="slide-6-2" class="problem-card" data-group="slide">
+      <div class="problem-head">
+        <div class="problem-meta">
+          <span class="section-badge amber">スライド重要例題</span>
+          <span class="tag">第6回 例題2</span>
+          <span class="tag must">合成積の証明</span>
+        </div>
+        <div class="problem-statement">
+          フーリエ変換の性質および $\mathcal{F}\!\left[e^{-\frac{x^2}{2}}\right] = e^{-\frac{\omega^2}{2}}$ を用いて、下式を証明せよ。（$a, b$ は正の定数）
+          $$e^{-\frac{x^2}{a}} * e^{-\frac{x^2}{b}} = \sqrt{\frac{\pi ab}{a+b}}\, e^{-\frac{x^2}{a+b}}$$
+        </div>
+        <div class="problem-controls">
+          <button class="toggle-btn" type="button" data-toggle-solution="sol-slide-6-2" aria-expanded="false">
+            <span class="btn-label">解答・丁寧な解説を見る</span><span class="chevron">▼</span>
+          </button>
+          <button class="hint-btn" type="button" data-toggle-hint="hint-slide-6-2">ヒントを見る</button>
+        </div>
+        <div id="hint-slide-6-2" class="hint-box">
+          左辺と右辺をそれぞれフーリエ変換して、<strong>結果が完全に一致すること</strong>を示せば証明完了です！
+        </div>
+      </div>
+      <div id="sol-slide-6-2" class="solution-panel">
+        <div class="sol-step">
+          <div class="sol-step-title">Step 1：左辺をフーリエ変換する</div>
+          <p class="sol-note">合成積の公式 $\mathcal{F}[f*g]=\sqrt{2\pi}FG$ と、ガウス変換公式 $\mathcal{F}[e^{-\alpha x^2}] = \frac{1}{\sqrt{2\alpha}}e^{-\frac{\omega^2}{4\alpha}}$（ここでは $\alpha = \frac{1}{a}, \frac{1}{b}$）を使います。</p>
+          $$\begin{aligned}
+          \mathcal{F}\!\left[e^{-\frac{x^2}{a}} * e^{-\frac{x^2}{b}}\right]
+          &= \sqrt{2\pi}\,\mathcal{F}\!\left[e^{-\frac{x^2}{a}}\right]\mathcal{F}\!\left[e^{-\frac{x^2}{b}}\right] \\
+          &= \sqrt{2\pi}\left(\sqrt{\frac{a}{2}}\,e^{-\frac{a}{4}\omega^2}\right)\left(\sqrt{\frac{b}{2}}\,e^{-\frac{b}{4}\omega^2}\right) \\
+          &= \sqrt{\frac{\pi ab}{2}}\, e^{-\frac{a+b}{4}\omega^2} \qquad \cdots \text{①}
+          \end{aligned}$$
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 2：右辺をフーリエ変換して①と一致することを示す</div>
+          <p class="sol-note">$\alpha = \frac{1}{a+b}$ としてガウス変換公式と線形性を使います。</p>
+          $$\begin{aligned}
+          \mathcal{F}\!\left[\sqrt{\frac{\pi ab}{a+b}}\,e^{-\frac{x^2}{a+b}}\right]
+          &= \sqrt{\frac{\pi ab}{a+b}}\cdot\sqrt{\frac{a+b}{2}}\,e^{-\frac{a+b}{4}\omega^2} \\
+          &= \sqrt{\frac{\pi ab}{2}}\, e^{-\frac{a+b}{4}\omega^2} \qquad \cdots \text{②}
+          \end{aligned}$$
+        </div>
+        <div class="sol-step">
+          <div class="sol-step-title">Step 3：①と②の比較</div>
+          <p class="sol-note">①と②のフーリエ変換が一致するため、逆フーリエ変換の一意性より元の関数も一致する：</p>
+          $$e^{-\frac{x^2}{a}} * e^{-\frac{x^2}{b}} = \sqrt{\frac{\pi ab}{a+b}}\, e^{-\frac{x^2}{a+b}} \qquad \text{（証明終）}$$
+        </div>
+      </div>
+    </article>
+
+    <div style="text-align:center; margin-top: 2rem;">
+      <a class="btn btn-soft" href="formulas.html" style="padding: 0.8rem 1.6rem;">
+        ← 公式まとめ＆使い分けガイドに戻る
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    4E 応用数学B 後期中間試験対策ノート（第1回〜第7回・演習問題14〜20対応）
+  </footer>
+</body>
+</html>
