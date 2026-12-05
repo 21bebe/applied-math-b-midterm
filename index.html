@@ -9,6 +9,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem("theme");
+      var dark = saved ? saved === "dark" : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      if (dark) document.documentElement.setAttribute("data-theme", "dark");
+    })();
+  </script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script defer src="app.js"></script>
@@ -24,6 +31,7 @@
         <a class="nav-link active" href="index.html">トップ・試験範囲</a>
         <a class="nav-link" href="formulas.html">公式まとめ＆使い分け</a>
         <a class="nav-link" href="problems.html">問題＆丁寧な解答</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="ダークモード切替">🌙 ダーク</button>
       </nav>
     </div>
   </header>
@@ -177,7 +185,7 @@
           </div>
         </div>
 
-        <div class="roadmap-row" style="border-color: #fda4af; background: #fffafa;">
+        <div class="roadmap-row highlight">
           <div class="roadmap-num" style="background: var(--accent-rose-soft); color: var(--accent-rose);">第7回</div>
           <div>
             <div class="roadmap-title">偏微分方程式への応用（熱伝導方程式の初期値問題）★最重要</div>

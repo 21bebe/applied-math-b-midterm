@@ -1,4 +1,36 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // 0. Theme toggle (Dark / Light mode with localStorage + OS preference)
+  const themeBtn = document.getElementById("theme-toggle");
+  const getPreferredTheme = () => {
+    const saved = localStorage.getItem("theme");
+    if (saved === "dark" || saved === "light") return saved;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+  };
+
+  const applyTheme = (theme) => {
+    document.documentElement.setAttribute("data-theme", theme);
+    if (themeBtn) {
+      const isDark = theme === "dark";
+      themeBtn.setAttribute("aria-pressed", String(isDark));
+      themeBtn.innerHTML = isDark
+        ? '<span aria-hidden="true">☀️</span><span>ライト</span>'
+        : '<span aria-hidden="true">🌙</span><span>ダーク</span>';
+    }
+  };
+
+  applyTheme(getPreferredTheme());
+
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      const next = current === "dark" ? "light" : "dark";
+      localStorage.setItem("theme", next);
+      applyTheme(next);
+    });
+  }
+
   // 1. KaTeX auto-render
   if (typeof renderMathInElement === "function") {
     renderMathInElement(document.body, {
