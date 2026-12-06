@@ -997,6 +997,66 @@ tr:last-child td {
   color: var(--callout-tip-text);
 }
 
+.used-formulas {
+  background: var(--math-bg);
+  border: 1px solid var(--math-border);
+  border-left: 4px solid var(--primary);
+  border-radius: 10px;
+  padding: 0.85rem 1.05rem;
+  margin-bottom: 1.2rem;
+}
+
+.used-formulas-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.45rem;
+}
+
+.used-formulas-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.used-formulas-link {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.used-formulas-link:hover {
+  text-decoration: underline;
+}
+
+.used-formulas-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+}
+
+.used-formulas-list li {
+  line-height: 1.65;
+}
+
+.formula-name-pill {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.1rem 0.48rem;
+  border-radius: 5px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  margin-right: 0.35rem;
+}
+
 .final-answer {
   background: var(--final-bg);
   border: 1.5px solid var(--final-border);
