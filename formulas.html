@@ -212,9 +212,15 @@
             <div class="example-box">
               <div class="example-label">使用例（第2回スライド例題1：周期 $2$ の $f(x)=|x|\ (-1\le x &lt; 1)$）</div>
               <div class="math-scroll">
-                周期 $2L=2$ より <strong>$L=1$</strong>（つまり $\frac{n\pi}{L}x = n\pi x$）。$f(x)=|x|$ は<strong>偶関数</strong>なので $b_n=0$。<br>
-                $a_0 = \dfrac{2}{1}\displaystyle\int_0^1 x\,dx = [x^2]_0^1 = 1$<br>
-                $a_n = 2\displaystyle\int_0^1 x\cos n\pi x\,dx = \dfrac{2}{n\pi}[x\sin n\pi x]_0^1 - \dfrac{2}{n\pi}\int_0^1 \sin n\pi x\,dx = \dfrac{2}{n^2\pi^2}[\cos n\pi x]_0^1 = \dfrac{2}{n^2\pi^2}\{(-1)^n - 1\}$<br>
+                周期 $2L=2$ より <strong>$L=1$</strong>（$\frac{n\pi}{L}x = n\pi x$）。$f(x)=|x|$ は<strong>偶関数</strong>なので $b_n=0$、区間 $[0,1]$ では $|x|=x$。<br>
+                ① $a_0 = \dfrac{2}{1}\displaystyle\int_0^1 x\,dx = 2\left[\dfrac{1}{2}x^2\right]_0^1 = [x^2]_0^1 = 1^2 - 0^2 = 1$<br>
+                ② $a_n = 2\displaystyle\int_0^1 x\cos n\pi x\,dx$（$u=x \Rightarrow u'=1$、$v'=\cos n\pi x \Rightarrow v=\frac{1}{n\pi}\sin n\pi x$）：
+                $$\begin{aligned}
+                a_n &= 2\left\{\left[\frac{x}{n\pi}\sin n\pi x\right]_0^1 - \int_0^1 \frac{1}{n\pi}\sin n\pi x\,dx\right\} \\
+                &= 2\left\{(0 - 0) - \frac{1}{n\pi}\left[-\frac{1}{n\pi}\cos n\pi x\right]_0^1\right\} \\
+                &= \frac{2}{n^2\pi^2}(\cos n\pi - \cos 0) = \frac{2}{n^2\pi^2}\{(-1)^n - 1\}
+                \end{aligned}$$
+                ③ 先頭は $\dfrac{a_0}{2} = \dfrac{1}{2}$ なので：
                 $$f(x) \sim \frac{1}{2} + \sum_{n=1}^{\infty}\frac{2}{n^2\pi^2}\{(-1)^n - 1\}\cos n\pi x$$
               </div>
             </div>
@@ -247,11 +253,16 @@
             <div class="example-box">
               <div class="example-label">使用例（第3回スライド例題：周期 $4$ の $f(x)=x\ (-2\le x &lt; 2)$）</div>
               <div class="math-scroll">
-                周期 $2L=4 \implies L=2$。<br>
-                ① <strong>$n \neq 0$ のとき</strong>：
-                $$\alpha_n = \frac{1}{4}\int_{-2}^{2} x e^{-i\frac{n\pi}{2}x}\,dx = \frac{1}{4}\left\{\left[\frac{2x}{-in\pi}e^{-i\frac{n\pi}{2}x}\right]_{-2}^{2} - \int_{-2}^{2}\frac{2}{-in\pi}e^{-i\frac{n\pi}{2}x}\,dx\right\}$$
-                $e^{\pm in\pi} = (-1)^n$、$-\frac{1}{i} = i$ を使うと第2項は $(-1)^n - (-1)^n = 0$ になり、
-                $$\alpha_n = -\frac{1}{in\pi}\big((-1)^n + (-1)^n\big) = -\frac{2(-1)^n}{in\pi} = i\frac{2(-1)^n}{n\pi}$$
+                周期 $2L=4 \implies L=2$（前の係数は $\frac{1}{2L}=\frac{1}{4}$、指数は $-i\frac{n\pi}{2}x$）。<br>
+                ① <strong>$n \neq 0$ のとき</strong>（$u=x \Rightarrow u'=1$、$v'=e^{-i\frac{n\pi}{2}x} \Rightarrow v=\frac{2}{-in\pi}e^{-i\frac{n\pi}{2}x}$ で部分積分）：
+                $$\begin{aligned}
+                \alpha_n &= \frac{1}{4}\int_{-2}^{2} x e^{-i\frac{n\pi}{2}x}\,dx \\
+                &= \frac{1}{4}\left\{\left[\frac{2x}{-in\pi}e^{-i\frac{n\pi}{2}x}\right]_{-2}^{2} - \int_{-2}^{2}\frac{2}{-in\pi}e^{-i\frac{n\pi}{2}x}\,dx\right\} \\
+                &= \frac{1}{4}\left\{\frac{4}{-in\pi}e^{-in\pi} - \frac{-4}{-in\pi}e^{in\pi} - \left[\left(\frac{2}{-in\pi}\right)^2 e^{-i\frac{n\pi}{2}x}\right]_{-2}^{2}\right\} \\
+                &= -\frac{1}{in\pi}\big(e^{-in\pi} + e^{in\pi}\big) + \frac{1}{n^2\pi^2}\big(e^{-in\pi} - e^{in\pi}\big) \qquad \left(\because \left(\frac{2}{-in\pi}\right)^2 = -\frac{4}{n^2\pi^2}\right)
+                \end{aligned}$$
+                ここで $e^{\pm in\pi} = \cos n\pi \pm i\sin n\pi = (-1)^n$ を代入すると第2項は $(-1)^n - (-1)^n = 0$ で消え、$-\frac{1}{i} = i$ より：
+                $$\alpha_n = -\frac{1}{in\pi}\big((-1)^n + (-1)^n\big) + 0 = -\frac{2(-1)^n}{in\pi} = i\frac{2(-1)^n}{n\pi}$$
                 ② <strong>$n = 0$ のとき</strong>：$\alpha_0 = \dfrac{1}{4}\displaystyle\int_{-2}^{2} x\,dx = 0$（奇関数）<br>
                 ③ <strong>まとめ</strong>：
                 $$f(x) \sim \sum_{\substack{n=-\infty \\ n \neq 0}}^{\infty} i\frac{2(-1)^n}{n\pi} e^{i\frac{n\pi}{2}x}$$
@@ -375,9 +386,16 @@
             <div class="example-box">
               <div class="example-label">使用例2（第5回スライド例題1：両側指数関数 $f(x)=e^{-|x|}$）</div>
               <div class="math-scroll">
-                $|x|$ を $x&lt;0$（$e^x$）と $x\ge 0$（$e^{-x}$）に分けて定義通り積分すると：
-                $$F(\omega) = \frac{1}{\sqrt{2\pi}}\left\{\left[\frac{e^{(1-i\omega)x}}{1-i\omega}\right]_{-\infty}^{0} + \left[\frac{e^{-(1+i\omega)x}}{-(1+i\omega)}\right]_{0}^{\infty}\right\} = \frac{1}{\sqrt{2\pi}}\left(\frac{1}{1-i\omega} + \frac{1}{1+i\omega}\right) = \sqrt{\frac{2}{\pi}}\frac{1}{1+\omega^2}$$
-                ※ $x\to\pm\infty$ で $|e^{\pm i\omega x}|=1$ なので $e^{-|x|}\to 0$ により端点は $0$ になります。
+                $|x|$ は $x&lt;0$ で $-x$（よって $e^{-|x|}=e^x$）、$x\ge 0$ で $+x$（よって $e^{-|x|}=e^{-x}$）。区間を2つに分けて定義通りに積分します：
+                $$\begin{aligned}
+                F(\omega) &= \frac{1}{\sqrt{2\pi}}\left\{\int_{-\infty}^{0} e^{x}e^{-i\omega x}\,dx + \int_{0}^{\infty} e^{-x}e^{-i\omega x}\,dx\right\} \\
+                &= \frac{1}{\sqrt{2\pi}}\left\{\int_{-\infty}^{0} e^{(1-i\omega)x}\,dx + \int_{0}^{\infty} e^{-(1+i\omega)x}\,dx\right\} \\
+                &= \frac{1}{\sqrt{2\pi}}\left\{\left[\frac{e^{(1-i\omega)x}}{1-i\omega}\right]_{-\infty}^{0} + \left[\frac{e^{-(1+i\omega)x}}{-(1+i\omega)}\right]_{0}^{\infty}\right\} \\
+                &= \frac{1}{\sqrt{2\pi}}\left\{\left(\frac{1}{1-i\omega} - 0\right) + \left(0 - \frac{1}{-(1+i\omega)}\right)\right\} \\
+                &= \frac{1}{\sqrt{2\pi}}\left(\frac{1}{1-i\omega} + \frac{1}{1+i\omega}\right) = \frac{1}{\sqrt{2\pi}}\cdot\frac{(1+i\omega)+(1-i\omega)}{(1-i\omega)(1+i\omega)} \\
+                &= \frac{1}{\sqrt{2\pi}}\cdot\frac{2}{1 - (i\omega)^2} = \frac{1}{\sqrt{2\pi}}\cdot\frac{2}{1+\omega^2} = \sqrt{\frac{2}{\pi}}\frac{1}{1+\omega^2}
+                \end{aligned}$$
+                ※ $x\to -\infty$ で $e^x\to 0$、$x\to +\infty$ で $e^{-x}\to 0$（$|e^{-i\omega x}|=1$ なので掛け算も $0$）となります。
               </div>
             </div>
           </div>
@@ -497,10 +515,16 @@
               <div class="example-label">パターンA：第7回［例題1］（初期条件が正規分布）</div>
               <p style="margin:0 0 0.4rem;">$\dfrac{\partial u}{\partial t} = k\dfrac{\partial^2 u}{\partial x^2},\quad u(x,0) = \dfrac{1}{2\sqrt{\pi a}} e^{-\frac{x^2}{4a}}\ (a&gt;0, k&gt;0)$</p>
               <div class="math-scroll">
-                Step 3：$\mathcal{F}\!\left[e^{-\frac{x^2}{4a}}\right] = \sqrt{2a}\,e^{-a\omega^2}$ より、
-                $$U(\omega, t) = \frac{1}{2\sqrt{\pi a}}\left(\sqrt{2a}\,e^{-a\omega^2}\right) e^{-k\omega^2 t} = \frac{1}{\sqrt{2\pi}} e^{-(a+kt)\omega^2}$$
-                Step 4：$A = a+kt$ の逆変換チート公式より、
-                $$U(\omega, t) = \frac{1}{\sqrt{2\pi}} \mathcal{F}\!\left[\frac{1}{\sqrt{2(a+kt)}} e^{-\frac{x^2}{4(a+kt)}}\right] = \mathcal{F}\!\left[\frac{1}{2\sqrt{\pi(a+kt)}} e^{-\frac{x^2}{4(a+kt)}}\right]$$
+                Step 1〜2：$x$ でフーリエ変換すると $\dfrac{\partial U}{\partial t} = -k\omega^2 U \implies U(\omega, t) = C(\omega) e^{-k\omega^2 t}$。<br>
+                Step 3：$t=0$ より $C(\omega) = \mathcal{F}[u(x,0)] = \dfrac{1}{2\sqrt{\pi a}}\mathcal{F}\!\left[e^{-\frac{x^2}{4a}}\right]$。<br>
+                相似性（$b = \frac{1}{\sqrt{2a}}$）より $\mathcal{F}\!\left[e^{-\frac{x^2}{4a}}\right] = \mathcal{F}\!\left[e^{-\frac{1}{2}\left(\frac{x}{\sqrt{2a}}\right)^2}\right] = \sqrt{2a}\,e^{-\frac{1}{2}(\sqrt{2a}\,\omega)^2} = \sqrt{2a}\,e^{-a\omega^2}$ なので：
+                $$U(\omega, t) = \frac{1}{2\sqrt{\pi a}}\left(\sqrt{2a}\,e^{-a\omega^2}\right) e^{-k\omega^2 t} = \frac{\sqrt{2\cancel{a}}}{2\sqrt{\pi \cancel{a}}} e^{-(a+kt)\omega^2} = \frac{1}{\sqrt{2\pi}} e^{-(a+kt)\omega^2}$$
+                Step 4：指数を $-\frac{1}{2}\big(\sqrt{2(a+kt)}\,\omega\big)^2$ とみて、相似性（$b = \frac{1}{\sqrt{2(a+kt)}}$）で逆変換すると：
+                $$\begin{aligned}
+                U(\omega, t) &= \frac{1}{\sqrt{2\pi}} e^{-\frac{1}{2}\left(\sqrt{2(a+kt)}\,\omega\right)^2} \\
+                &= \frac{1}{\sqrt{2\pi}}\cdot\frac{1}{\sqrt{2(a+kt)}}\mathcal{F}\!\left[e^{-\frac{1}{2}\left(\frac{x}{\sqrt{2(a+kt)}}\right)^2}\right] \\
+                &= \mathcal{F}\!\left[\frac{1}{2\sqrt{\pi(a+kt)}} e^{-\frac{x^2}{4(a+kt)}}\right] \qquad \left(\because \sqrt{2\pi}\sqrt{2(a+kt)} = 2\sqrt{\pi(a+kt)}\right)
+                \end{aligned}$$
                 $$\therefore\ u(x,t) = \frac{1}{2\sqrt{\pi(a+kt)}} e^{-\frac{x^2}{4(a+kt)}}$$
               </div>
               <p style="font-size:0.85rem; color:var(--text-muted); margin:0.35rem 0 0;">
@@ -511,9 +535,16 @@
             <div class="example-box">
               <div class="example-label">パターンB：第7回［例題2］（一般の初期条件 $u(x,0)=u_0(x)$）</div>
               <div class="math-scroll">
-                Step 3：$U(\omega, t) = \mathcal{F}[u_0(x)]\, e^{-k\omega^2 t}$<br>
-                Step 4：$e^{-k\omega^2 t} = \mathcal{F}\!\left[\dfrac{1}{\sqrt{2kt}} e^{-\frac{x^2}{4kt}}\right]$ と書き換え、畳み込み定理 $\mathcal{F}[f]\mathcal{F}[g] = \dfrac{1}{\sqrt{2\pi}}\mathcal{F}[f*g]$ と交換則より：
-                $$U(\omega, t) = \frac{1}{\sqrt{2\pi}} \mathcal{F}\!\left[\frac{1}{\sqrt{2kt}} e^{-\frac{x^2}{4kt}} * u_0(x)\right] = \mathcal{F}\!\left[\frac{1}{2\sqrt{\pi kt}} e^{-\frac{x^2}{4kt}} * u_0(x)\right]$$
+                Step 1〜3：$U(\omega, t) = \mathcal{F}[u_0(x)]\, e^{-k\omega^2 t}$。<br>
+                Step 4：① $e^{-k\omega^2 t}$ を相似性（$b = \frac{1}{\sqrt{2kt}}$）で $\mathcal{F}[\ ]$ の形にする：
+                $$e^{-k\omega^2 t} = e^{-\frac{1}{2}\left(\sqrt{2kt}\,\omega\right)^2} = \frac{1}{\sqrt{2kt}}\mathcal{F}\!\left[e^{-\frac{1}{2}\left(\frac{x}{\sqrt{2kt}}\right)^2}\right] = \mathcal{F}\!\left[\frac{1}{\sqrt{2kt}} e^{-\frac{x^2}{4kt}}\right]$$
+                ② 畳み込み定理 $\mathcal{F}[f * g] = \sqrt{2\pi}\,\mathcal{F}[f]\mathcal{F}[g]$ の両辺を $\sqrt{2\pi}$ で割った $\mathcal{F}[f]\mathcal{F}[g] = \dfrac{1}{\sqrt{2\pi}}\mathcal{F}[f * g]$ と交換則 $f*g = g*f$ を使う：
+                $$\begin{aligned}
+                U(\omega, t) &= \mathcal{F}[u_0(x)]\,\mathcal{F}\!\left[\frac{1}{\sqrt{2kt}} e^{-\frac{x^2}{4kt}}\right] \\
+                &= \frac{1}{\sqrt{2\pi}} \mathcal{F}\!\left[u_0(x) * \frac{1}{\sqrt{2kt}} e^{-\frac{x^2}{4kt}}\right] \\
+                &= \mathcal{F}\!\left[\frac{1}{\sqrt{2\pi}}\cdot\frac{1}{\sqrt{2kt}} e^{-\frac{x^2}{4kt}} * u_0(x)\right] = \mathcal{F}\!\left[\frac{1}{2\sqrt{\pi kt}} e^{-\frac{x^2}{4kt}} * u_0(x)\right]
+                \end{aligned}$$
+                ③ 最後に合成積の定義 $(f*g)(x) = \displaystyle\int_{-\infty}^{\infty} f(x-\tau)g(\tau)\,d\tau$ で書き下す：
                 $$\therefore\ u(x,t) = \frac{1}{2\sqrt{\pi kt}} e^{-\frac{x^2}{4kt}} * u_0(x) = \frac{1}{2\sqrt{\pi kt}} \int_{-\infty}^{\infty} e^{-\frac{(x-\tau)^2}{4kt}} u_0(\tau)\,d\tau$$
               </div>
             </div>
